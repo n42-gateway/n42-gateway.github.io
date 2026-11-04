@@ -46,17 +46,17 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
-		<meta property="article:modified_time" content="2026-09-12T09:46:35-03:00">
+		<meta property="article:modified_time" content="2026-11-01T12:21:09+00:00">
 
 	<meta itemprop="name" content="Configuration keys">
 	<meta itemprop="description" content="List of all annotations and global ConfigMap options.">
-	<meta itemprop="dateModified" content="2026-09-12T09:46:35-03:00">
-	<meta itemprop="wordCount" content="21505">
+	<meta itemprop="dateModified" content="2026-11-01T12:21:09+00:00">
+	<meta itemprop="wordCount" content="21536">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Configuration keys">
 	<meta name="twitter:description" content="List of all annotations and global ConfigMap options.">
-<link rel="preload" href="/v0.17/scss/main.min.c14fd0e2c75b59845208230a9ed7aeee0b3aee5eb2661d8aebbbc2af74dc26dc.css" as="style" integrity="sha256-wU/Q4sdbWYRSCCMKnteu7gs67l6yZh2K67vCr3TcJtw=" crossorigin="anonymous">
-<link href="/v0.17/scss/main.min.c14fd0e2c75b59845208230a9ed7aeee0b3aee5eb2661d8aebbbc2af74dc26dc.css" rel="stylesheet" integrity="sha256-wU/Q4sdbWYRSCCMKnteu7gs67l6yZh2K67vCr3TcJtw=" crossorigin="anonymous">
+<link rel="preload" href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" as="style" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
+<link href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" rel="stylesheet" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
 <script
   src="https://code.jquery.com/jquery-3.7.1.min.js"
   integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
@@ -5301,7 +5301,7 @@ examples below.</p>
 <li><code>redirect-from</code>: Defines a source domain using hostname-like syntax, so wildcard domains can also be used. The request is redirected to the configured hostname, preserving protocol, path and query string.</li>
 <li><code>redirect-from-regex</code>: Defines a POSIX extended regular expression used to match a source domain. The regex will be used verbatim, so add <code>^</code> and <code>$</code> if strict hostname is desired and escape <code>\.</code> dots in order to strictly match them.</li>
 <li><code>redirect-from-code</code>: Which HTTP status code should be used in the redirect from. A <code>302</code> response is used by default if not configured.</li>
-<li><code>redirect-to</code>: Defines the destination URL to redirect the incoming request. The declared hostname and path are used only to match the request, the backend will not be used and it&rsquo;s only needed to be declared to satisfy ingress spec validation.</li>
+<li><code>redirect-to</code>: Defines the destination URL to redirect the incoming request. The declared hostname and path are used only to match the request, the backend will not be used and it&rsquo;s only needed to be declared to satisfy ingress spec validation. On an ingress without a hostname, the redirect applies to the default host: it is used only when no hostname/path rule matches the request, the same way default host backends are.</li>
 <li><code>redirect-to-code</code>: Which HTTP status code should be used in the redirect to. A <code>302</code> response is used by default if not configured.</li>
 <li><code>no-redirect-locations</code>: Defines a comma-separated list of paths that should be ignored by all the redirects. Default value is <code>/.well-known/acme-challenge</code>, used by ACME protocol. Configure as an empty string to make the redirect happen on all paths, including the ACME challenge.</li>
 </ul>
@@ -6404,7 +6404,7 @@ If the WAF is in <code>detect</code> mode the requests are passed to ModSecurity
 </ul>
 
 	<div class="td-page-meta__lastmod">
-  Last modified September 12, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/279b2a18e2edb36f8ecf3062ffe697699fcb52d0">n42: update suggested namespace installation (279b2a18)</a>
+  Last modified November 1, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/03ccfde566916e506f1c8b5b90cb1d2a8da3335f">fix: panic on redirect-to in default host paths (#1571) (03ccfde5)</a>
 </div>
 
 </div>

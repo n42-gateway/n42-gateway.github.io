@@ -46,17 +46,17 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
-		<meta property="article:modified_time" content="2026-09-09T07:32:05-03:00">
+		<meta property="article:modified_time" content="2026-10-29T22:01:14+01:00">
 
 	<meta itemprop="name" content="Command-line options">
 	<meta itemprop="description" content="Static command-line configuration options.">
-	<meta itemprop="dateModified" content="2026-09-09T07:32:05-03:00">
-	<meta itemprop="wordCount" content="5327">
+	<meta itemprop="dateModified" content="2026-10-29T22:01:14+01:00">
+	<meta itemprop="wordCount" content="5400">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Command-line options">
 	<meta name="twitter:description" content="Static command-line configuration options.">
-<link rel="preload" href="/v0.17/scss/main.min.c14fd0e2c75b59845208230a9ed7aeee0b3aee5eb2661d8aebbbc2af74dc26dc.css" as="style" integrity="sha256-wU/Q4sdbWYRSCCMKnteu7gs67l6yZh2K67vCr3TcJtw=" crossorigin="anonymous">
-<link href="/v0.17/scss/main.min.c14fd0e2c75b59845208230a9ed7aeee0b3aee5eb2661d8aebbbc2af74dc26dc.css" rel="stylesheet" integrity="sha256-wU/Q4sdbWYRSCCMKnteu7gs67l6yZh2K67vCr3TcJtw=" crossorigin="anonymous">
+<link rel="preload" href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" as="style" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
+<link href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" rel="stylesheet" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
 <script
   src="https://code.jquery.com/jquery-3.7.1.min.js"
   integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
@@ -286,6 +286,7 @@
         <li><a href="#rate-limit-update">rate-limit-update</a></li>
         <li><a href="#reload-interval">reload-interval</a></li>
         <li><a href="#reload-retry">reload-retry</a></li>
+        <li><a href="#reload-on-configmap-change">reload-on-configmap-change</a></li>
         <li><a href="#reload-strategy">reload-strategy</a></li>
         <li><a href="#report-node-internal-ip-address">report-node-internal-ip-address</a></li>
         <li><a href="#shutdown-timeout">shutdown-timeout</a></li>
@@ -661,6 +662,12 @@
 					<td>time</td>
 					<td><code>30s</code></td>
 					<td>v0.15</td>
+			</tr>
+			<tr>
+					<td><a href="#reload-on-configmap-change"><code>--reload-on-configmap-change</code></a></td>
+					<td>namespace/name[,&hellip;]</td>
+					<td></td>
+					<td>v0.17</td>
 			</tr>
 			<tr>
 					<td><a href="#reload-strategy"><code>--reload-strategy</code></a></td>
@@ -1204,6 +1211,17 @@ one will delay up to the configured duration to be reflected by HAProxy.</p>
 </ul>
 <p>How long N42 Gateway should wait before trying to reload HAProxy if an error happens. Defaults to <code>30s</code>.</p>
 <hr>
+<h3 id="reload-on-configmap-change">reload-on-configmap-change<a class="td-heading-self-link" href="#reload-on-configmap-change" aria-label="Heading self-link"></a></h3>
+<ul>
+<li><code>--reload-on-configmap-change</code></li>
+</ul>
+<p>Since v0.17</p>
+<p>Comma-separated list of ConfigMaps in <code>namespace/name</code> format that trigger a full HAProxy reload
+when their content changes. The ConfigMaps must be mounted as volumes in the controller pod so that
+Kubernetes propagates file updates to the container automatically.</p>
+<p>Use this flag when auxiliary configuration (e.g. a sidecar&rsquo;s config file) is delivered via a
+mounted ConfigMap volume and HAProxy must reload to pick up the new content.</p>
+<hr>
 <h3 id="reload-strategy">reload-strategy<a class="td-heading-self-link" href="#reload-strategy" aria-label="Heading self-link"></a></h3>
 <ul>
 <li><code>--reload-strategy</code></li>
@@ -1483,7 +1501,7 @@ configuration <a href="/v0.17/docs/configuration/gateway-api/">doc</a>.</p>
 single namespace.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified September 9, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/cf60d2dc2d11b458d094dfb536f31a9e7a752dde">n42: update default class to n42 (cf60d2dc)</a>
+  Last modified October 29, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/ac0900bdfdf5c0f48fce4ce5e502832d52840caf">feat: add --reload-on-configmap-change flag to trigger HAProxy reload (#1564) (ac0900bd)</a>
 </div>
 
 </div>

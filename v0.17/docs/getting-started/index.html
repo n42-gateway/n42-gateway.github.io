@@ -48,13 +48,13 @@
 
 	<meta itemprop="name" content="Getting Started">
 	<meta itemprop="description" content="How to install N42 Gateway and expose the first service.">
-	<meta itemprop="dateModified" content="2026-10-15T08:10:31-03:00">
+	<meta itemprop="dateModified" content="2026-11-04T07:25:01-03:00">
 	<meta itemprop="wordCount" content="954">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Getting Started">
 	<meta name="twitter:description" content="How to install N42 Gateway and expose the first service.">
-<link rel="preload" href="/v0.17/scss/main.min.c14fd0e2c75b59845208230a9ed7aeee0b3aee5eb2661d8aebbbc2af74dc26dc.css" as="style" integrity="sha256-wU/Q4sdbWYRSCCMKnteu7gs67l6yZh2K67vCr3TcJtw=" crossorigin="anonymous">
-<link href="/v0.17/scss/main.min.c14fd0e2c75b59845208230a9ed7aeee0b3aee5eb2661d8aebbbc2af74dc26dc.css" rel="stylesheet" integrity="sha256-wU/Q4sdbWYRSCCMKnteu7gs67l6yZh2K67vCr3TcJtw=" crossorigin="anonymous">
+<link rel="preload" href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" as="style" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
+<link href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" rel="stylesheet" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
 <script
   src="https://code.jquery.com/jquery-3.7.1.min.js"
   integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
@@ -337,7 +337,7 @@
 <pre tabindex="0"><code>$ helm upgrade n42 n42/n42-gateway\
   --install\
   --create-namespace --namespace n42-gateway-system\
-  --version 0.17.0-beta.1 --devel\
+  --version 0.17.0-beta.2 --devel\
   -f n42-gateway-values.yaml
 </code></pre><blockquote>
 <p>Note that the command <code>upgrade</code> above, along with the <code>--install</code> command-line option, starts a new N42 Gateway deployment if it is missing, or starts a rolling update if N42 Gateway is already installed. <code>template</code> can be used instead to generate the manifests without installing them - add either a redirect <code>... &gt;n42-gateway-install.yaml</code> to save the output, or <code>--output-dir output/</code> command line option to save one file per manifest.</p>
@@ -417,7 +417,7 @@ $ wget -qO- --no-check-certificate https://echoserver.local
     
     </div>
 <div class="td-page-meta__lastmod">
-  Last modified October 15, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/b0273692bc8bfab7519ca3fa1a3bb51e9d71652b">update to v0.17.0-beta.1 (b0273692)</a>
+  Last modified November 4, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/70a1acab057c49748937f0726d12e5f4375b4729">update to v0.17.0-beta.2 (70a1acab)</a>
 </div>
 </div>
 
