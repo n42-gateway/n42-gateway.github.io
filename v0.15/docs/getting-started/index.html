@@ -28,13 +28,13 @@
 
   <meta itemprop="name" content="Getting Started">
   <meta itemprop="description" content="How to install HAProxy Ingress and expose the first service.">
-  <meta itemprop="dateModified" content="2026-10-26T07:51:59-03:00">
+  <meta itemprop="dateModified" content="2026-11-25T07:28:22-03:00">
   <meta itemprop="wordCount" content="833">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Getting Started">
   <meta name="twitter:description" content="How to install HAProxy Ingress and expose the first service.">
-<link rel="preload" href="/v0.15/scss/main.min.59c499e31797b2fd05782b57fb158469b0bc4ed5cc52cb15d75598cbaff6c3c4.css" as="style" integrity="sha256-WcSZ4xeXsv0FeCtX&#43;xWEabC8TtXMUssV11WYy6/2w8Q=" crossorigin="anonymous">
-<link href="/v0.15/scss/main.min.59c499e31797b2fd05782b57fb158469b0bc4ed5cc52cb15d75598cbaff6c3c4.css" rel="stylesheet" integrity="sha256-WcSZ4xeXsv0FeCtX&#43;xWEabC8TtXMUssV11WYy6/2w8Q=" crossorigin="anonymous">
+<link rel="preload" href="/v0.15/scss/main.min.f6d3e8849a5e99b37e83bc70bd16082aa071af817139d05c9c1b47e6c0f9df45.css" as="style" integrity="sha256-9tPohJpembN&#43;g7xwvRYIKqBxr4FxOdBcnBtH5sD530U=" crossorigin="anonymous">
+<link href="/v0.15/scss/main.min.f6d3e8849a5e99b37e83bc70bd16082aa071af817139d05c9c1b47e6c0f9df45.css" rel="stylesheet" integrity="sha256-9tPohJpembN&#43;g7xwvRYIKqBxr4FxOdBcnBtH5sD530U=" crossorigin="anonymous">
 <script
   src="https://code.jquery.com/jquery-3.7.1.min.js"
   integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
@@ -288,7 +288,7 @@
 <pre tabindex="0"><code>$ helm upgrade haproxy-ingress haproxy-ingress/haproxy-ingress\
   --install\
   --create-namespace --namespace ingress-controller\
-  --version 0.15.6\
+  --version 0.15.7\
   -f haproxy-ingress-values.yaml
 </code></pre><blockquote>
 <p>Note that the command <code>upgrade</code> above, along with the <code>--install</code> command-line option, starts a new HAProxy Ingress deployment if it is missing, or starts a rolling update if HAProxy Ingress is already installed. <code>template</code> can be used instead to generate the manifests without installing them - add either a redirect <code>... &gt;haproxy-ingress-install.yaml</code> to save the output, or <code>--output-dir output/</code> command line option to save one file per manifest.</p></blockquote>
@@ -356,7 +356,7 @@ $ wget -qO- --no-check-certificate https://echoserver.local
     
     </div>
 <div class="td-page-meta__lastmod">
-  Last modified October 26, 2026: <a data-proofer-ignore href="https://github.com/jcmoraisjr/haproxy-ingress/commit/968e86b230dc50d01a19d1acb9dce12105483853">update to v0.15.6 (968e86b2)</a>
+  Last modified November 25, 2026: <a data-proofer-ignore href="https://github.com/jcmoraisjr/haproxy-ingress/commit/2d417d902f2c00af66c5b479e8a49668b156d840">update to v0.15.7 (2d417d90)</a>
 </div>
 </div>
 
