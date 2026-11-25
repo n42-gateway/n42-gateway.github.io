@@ -884,6 +884,27 @@ entries:
     - https://github.com/haproxy-ingress/charts/releases/download/0.14.0-alpha.1/haproxy-ingress-0.14.0-alpha.1.tgz
     version: 0.14.0-alpha.1
   - apiVersion: v2
+    appVersion: v0.13.22
+    created: "2026-11-25T07:22:05.023722-03:00"
+    description: Ingress controller for HAProxy loadbalancer
+    digest: 2cab10d561289464641c26665eb86af4b1f8318090b8bfeae8e35e28d7dfc504
+    home: https://haproxy-ingress.github.io
+    icon: https://haproxy-ingress.github.io/favicons/favicon-256.png
+    keywords:
+    - haproxy
+    - ingress
+    maintainers:
+    - email: jcmoraisjr@gmail.com
+      name: jcmoraisjr
+    name: haproxy-ingress
+    sources:
+    - https://github.com/jcmoraisjr/haproxy-ingress
+    - https://github.com/haproxy-ingress/charts
+    type: application
+    urls:
+    - https://github.com/n42-gateway/charts/releases/download/0.13.22/haproxy-ingress-0.13.22.tgz
+    version: 0.13.22
+  - apiVersion: v2
     appVersion: v0.13.21
     created: "2026-10-26T07:41:28.374648-03:00"
     description: Ingress controller for HAProxy loadbalancer
@@ -2843,4 +2864,4 @@ entries:
     urls:
     - https://github.com/n42-gateway/charts/releases/download/0.17.0-alpha.3/n42-gateway-0.17.0-alpha.3.tgz
     version: 0.17.0-alpha.3
-generated: "2026-11-04T07:25:03.632872-03:00"
+generated: "2026-11-25T07:22:05.022125-03:00"
