@@ -46,11 +46,11 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="examples">
-		<meta property="article:modified_time" content="2026-06-14T09:20:40-03:00">
+		<meta property="article:modified_time" content="2026-09-12T09:46:35-03:00">
 
 	<meta itemprop="name" content="Metrics">
 	<meta itemprop="description" content="Demonstrate how to collect and expose ingress controller and haproxy metrics.">
-	<meta itemprop="dateModified" content="2026-06-14T09:20:40-03:00">
+	<meta itemprop="dateModified" content="2026-09-12T09:46:35-03:00">
 	<meta itemprop="wordCount" content="907">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Metrics">
@@ -102,15 +102,15 @@
         <div class="td-version-menu dropdown">
   <a class="nav-link dropdown-toggle td-version-menu__title" href="#" role="button"
     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <span class="td-version-menu__title-text">v0.16 (latest)</span>
+    <span class="td-version-menu__title-text">v0.17 (latest)</span>
   </a>
   <ul class="dropdown-menu">
     <li>
-        <a class="dropdown-item" href="/v0.17/docs">v0.17 (alpha)</a>
+        <a class="dropdown-item" href="/v0.17/docs">v0.17 (latest)</a>
         
       </li>
     <li>
-        <a class="dropdown-item" href="/v0.16/docs">v0.16 (latest)</a>
+        <a class="dropdown-item" href="/v0.16/docs">v0.16</a>
         
       </li>
     <li>
@@ -326,9 +326,9 @@
 <li>Added relabels to HAProxy and N42 Gateway metrics. The N42 Gateway dashboard uses <code>hostname</code> label as a way to distinguish two controller instances, and also <code>cluster</code> label to distinguish controllers running on distinct clusters. The source of the name can be adjusted but the label name should be the same.</li>
 </ul>
 <p>Now install or upgrade the chart:</p>
-<pre tabindex="0"><code>helm upgrade haproxy-ingress haproxy-ingress/haproxy-ingress\
+<pre tabindex="0"><code>helm upgrade n42 n42/n42-gateway\
   --install\
-  --create-namespace --namespace ingress-controller\
+  --create-namespace --namespace n42-gateway-system\
   -f n42-gateway-values.yaml
 </code></pre><h2 id="compatibility">Compatibility<a class="td-heading-self-link" href="#compatibility" aria-label="Heading self-link"></a></h2>
 <p>This dashboard works with HAProxy&rsquo;s internal Prometheus exporter. Follow these steps to adjust the scrape config and the dashboard if using <a href="https://github.com/prometheus/haproxy_exporter"target="_blank" rel="noopener">Prometheus&rsquo; HAProxy Exporter</a>:</p>
@@ -348,7 +348,7 @@
 </span></span></span></code></pre></div><h2 id="configure-the-dashboard">Configure the dashboard<a class="td-heading-self-link" href="#configure-the-dashboard" aria-label="Heading self-link"></a></h2>
 <p>Import <a href="https://grafana.com/grafana/dashboards/12056"target="_blank" rel="noopener">this</a> Grafana dashboard. If Grafana was deployed using the steps provided in this walkthrough:</p>
 <blockquote>
-<p>Minimum N42 Gateway version is v0.14, use revision 3 if using on an older one.</p>
+<p>Minimum N42 Gateway version is <code>v0.17.0-alpha.3</code>, use revision 4 if using on an older one.</p>
 </blockquote>
 <ul>
 <li>Open Grafana page - the URL is the same provided in the <code>prometheus-operator-values.yaml</code> file and should resolve to the ingress deployment</li>
@@ -368,7 +368,7 @@ kubectl --namespace default scale deploy dory --replicas=4
 kubectl --namespace default expose deploy dory --port 8000
 kubectl --namespace default create ingress dory\
   --class=haproxy\
-  --annotation haproxy-ingress.github.io/ssl-redirect=false\
+  --annotation n42-gateway.github.io/ssl-redirect=false\
   --rule=&#34;dory.localdomain/*=dory:8000,tls=dory&#34;
 </code></pre><p>Check if the app is up and running:</p>
 <pre tabindex="0"><code>kubectl --namespace default get pod -lapp=dory -w
@@ -405,7 +405,7 @@ echo &#34;GET https://$IP&#34; |\
   vegeta report
 </code></pre>
 	<div class="td-page-meta__lastmod">
-  Last modified June 14, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/3703cc363e7d4e0255b23889ee87a71bafee8ee2">n42: n42 gateway name migration in documentation (3703cc36)</a>
+  Last modified September 12, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/279b2a18e2edb36f8ecf3062ffe697699fcb52d0">n42: update suggested namespace installation (279b2a18)</a>
 </div>
 
 </div>

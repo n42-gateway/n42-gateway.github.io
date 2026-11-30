@@ -46,12 +46,12 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="examples">
-		<meta property="article:modified_time" content="2026-06-14T09:20:40-03:00">
+		<meta property="article:modified_time" content="2026-09-12T09:46:35-03:00">
 
 	<meta itemprop="name" content="External haproxy">
 	<meta itemprop="description" content="Demonstrate how to configure N42 Gateway to use an external haproxy deployment.">
-	<meta itemprop="dateModified" content="2026-06-14T09:20:40-03:00">
-	<meta itemprop="wordCount" content="999">
+	<meta itemprop="dateModified" content="2026-09-12T09:46:35-03:00">
+	<meta itemprop="wordCount" content="987">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="External haproxy">
 	<meta name="twitter:description" content="Demonstrate how to configure N42 Gateway to use an external haproxy deployment.">
@@ -102,15 +102,15 @@
         <div class="td-version-menu dropdown">
   <a class="nav-link dropdown-toggle td-version-menu__title" href="#" role="button"
     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <span class="td-version-menu__title-text">v0.16 (latest)</span>
+    <span class="td-version-menu__title-text">v0.17 (latest)</span>
   </a>
   <ul class="dropdown-menu">
     <li>
-        <a class="dropdown-item" href="/v0.17/docs">v0.17 (alpha)</a>
+        <a class="dropdown-item" href="/v0.17/docs">v0.17 (latest)</a>
         
       </li>
     <li>
-        <a class="dropdown-item" href="/v0.16/docs">v0.16 (latest)</a>
+        <a class="dropdown-item" href="/v0.16/docs">v0.16</a>
         
       </li>
     <li>
@@ -282,7 +282,7 @@ installed, and if so, the installation process should use the
 <a href="/docs/getting-started/#installation">Helm chart</a>.</p>
 <h2 id="configure-the-controller">Configure the controller<a class="td-heading-self-link" href="#configure-the-controller" aria-label="Heading self-link"></a></h2>
 <p>The easiest and recommended way to configure an external haproxy is using the Helm
-chart with a customized values file. Create the <code>haproxy-ingress-values.yaml</code> file with the
+chart with a customized values file. Create the <code>n42-gateway-values.yaml</code> file with the
 following content:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">controller</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">config</span><span class="p">:</span><span class="w">
@@ -299,7 +299,7 @@ and <code>:443</code>. By default haproxy container is started as UID <code>99</
 <p>haproxy historically started as root so it has the permissions needed to bind to privileged ports,
 configure chroot, configure file descriptor limits, and other administrative tasks. haproxy then
 drops its own privileges just before starting its event loop. See
-<a href="https://docs.haproxy.org/2.8/management.html#13"target="_blank" rel="noopener">Security Considerations</a> from the documentation.</p>
+<a href="https://docs.haproxy.org/3.0/management.html#13"target="_blank" rel="noopener">Security Considerations</a> from the documentation.</p>
 <p>Since 2.4, haproxy container has been started as UID <code>99</code>. There are a few ways to give it
 permissions to bind privileged port, none of them is provided by default by N42 Gateway Helm
 chart because all of them has some sort of limitation. Choose one of the options below that best
@@ -370,33 +370,28 @@ to <code>:80</code> and <code>:443</code> without the need to run as root. Give 
 </span></span></span></code></pre></div></li>
 </ol>
 <h2 id="install-the-controller">Install the controller<a class="td-heading-self-link" href="#install-the-controller" aria-label="Heading self-link"></a></h2>
-<p>Add the HAProxy Ingress Helm repository if using HAProxy Ingress&rsquo; chart for the first time:</p>
-<div class="td-alert td-alert--md alert alert-info" role="alert"><div class="td-alert-heading alert-heading" role="heading">Note</div>
-  <div class="td-alert-body">
-    <p>N42 Gateway v0.16 uses the HAProxy Ingress branding in Helm configuration</p>
-    </div>
-</div>
-<pre tabindex="0"><code>$ helm repo add haproxy-ingress https://haproxy-ingress.github.io/charts
-</code></pre><p>Install or upgrade N42 Gateway using the <code>haproxy-ingress-values.yaml</code> parameters:</p>
-<pre tabindex="0"><code>$ helm upgrade haproxy-ingress haproxy-ingress/haproxy-ingress\
-  --install --create-namespace --namespace=ingress-controller\
-  -f haproxy-ingress-values.yaml
+<p>Add the N42 Gateway Helm repository if using N42 Gateway&rsquo; chart for the first time:</p>
+<pre tabindex="0"><code>$ helm repo add n42 https://n42-gateway.github.io/charts
+</code></pre><p>Install or upgrade N42 Gateway using the <code>n42-gateway-values.yaml</code> parameters:</p>
+<pre tabindex="0"><code>$ helm upgrade n42 n42/n42-gateway\
+  --install --create-namespace --namespace=n42-gateway-system\
+  -f n42-gateway-values.yaml
 </code></pre><p>Check if the controller successfully starts or restarts:</p>
-<pre tabindex="0"><code>$ kubectl --namespace ingress-controller get pod -w
+<pre tabindex="0"><code>$ kubectl --namespace n42-gateway-system get pod -w
 </code></pre><h2 id="test">Test<a class="td-heading-self-link" href="#test" aria-label="Heading self-link"></a></h2>
-<p>Open two distinct terminals to follow <code>haproxy-ingress</code> and <code>haproxy</code> logs:</p>
-<pre tabindex="0"><code>$ kubectl --namespace ingress-controller get pod
-NAME                               READY   STATUS    RESTARTS   AGE
-haproxy-ingress-6f8848d6fb-gxmrk   2/2     Running   0          13s
+<p>Open two distinct terminals to follow <code>n42-gateway</code> and <code>haproxy</code> logs:</p>
+<pre tabindex="0"><code>$ kubectl --namespace n42-gateway-system get pod
+NAME                           READY   STATUS    RESTARTS   AGE
+n42-gateway-6f8848d6fb-gxmrk   2/2     Running   0          13s
 
-$ kubectl --namespace ingress-controller logs -f haproxy-ingress-6f8848d6fb-gxmrk -c haproxy-ingress
+$ kubectl --namespace n42-gateway-system logs -f n42-gateway-6f8848d6fb-gxmrk -c n42-gateway
 </code></pre><p>and</p>
-<pre tabindex="0"><code>$ kubectl --namespace ingress-controller logs -f haproxy-ingress-6f8848d6fb-gxmrk -c haproxy
+<pre tabindex="0"><code>$ kubectl --namespace n42-gateway-system logs -f n42-gateway-6f8848d6fb-gxmrk -c haproxy
 </code></pre><p>Do some <code>curl</code> to any exposed application, or just use the controller or service loadbalancer
 IP like the example below:</p>
 <pre tabindex="0"><code>$ curl 192.168.1.11
 </code></pre><p>N42 Gateway and the external haproxy should be logging their own events:</p>
-<p><code>haproxy-ingress</code> container:</p>
+<p><code>n42-gateway</code> container:</p>
 <pre tabindex="0"><code>...
 I0117 17:30:27.282701       6 controller.go:87] HAProxy Ingress successfully initialized
 I0117 17:30:27.282743       6 leaderelection.go:243] attempting to acquire leader lease  ingress-controller/ingress-controller-leader-haproxy...
@@ -434,9 +429,9 @@ filesystem. A Kubernetes&rsquo; <a href="https://kubernetes.io/docs/concepts/sto
 works well.</p>
 <p>The following directories must be shared:</p>
 <ul>
-<li><code>/etc/haproxy</code>: configuration and map files - <code>init</code> and <code>haproxy-ingress</code> need write access, <code>haproxy</code> need read access.</li>
-<li><code>/var/lib/haproxy</code>: mostly ssl related files - <code>haproxy-ingress</code> need write access, <code>haproxy</code> need read access.</li>
-<li><code>/var/run/haproxy</code>: unix sockets - <code>haproxy-ingress</code> and <code>haproxy</code> need write access.</li>
+<li><code>/etc/haproxy</code>: configuration and map files - <code>init</code> and <code>n42-gateway</code> need write access, <code>haproxy</code> need read access.</li>
+<li><code>/var/lib/haproxy</code>: mostly ssl related files - <code>n42-gateway</code> need write access, <code>haproxy</code> need read access.</li>
+<li><code>/var/run/haproxy</code>: unix sockets - <code>n42-gateway</code> and <code>haproxy</code> need write access.</li>
 </ul>
 <h3 id="liveness-probe">Liveness probe<a class="td-heading-self-link" href="#liveness-probe" aria-label="Heading self-link"></a></h3>
 <p>Default N42 Gateway deployment has a liveness probe to an haproxy&rsquo;s health
@@ -444,7 +439,7 @@ check URI. This example changes the liveness probe from the N42 Gateway
 container to the haproxy one.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified June 14, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/3703cc363e7d4e0255b23889ee87a71bafee8ee2">n42: n42 gateway name migration in documentation (3703cc36)</a>
+  Last modified September 12, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/279b2a18e2edb36f8ecf3062ffe697699fcb52d0">n42: update suggested namespace installation (279b2a18)</a>
 </div>
 
 </div>

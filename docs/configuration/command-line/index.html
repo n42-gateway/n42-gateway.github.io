@@ -46,12 +46,12 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
-		<meta property="article:modified_time" content="2026-06-14T09:20:40-03:00">
+		<meta property="article:modified_time" content="2026-10-29T22:01:14+01:00">
 
 	<meta itemprop="name" content="Command-line options">
 	<meta itemprop="description" content="Static command-line configuration options.">
-	<meta itemprop="dateModified" content="2026-06-14T09:20:40-03:00">
-	<meta itemprop="wordCount" content="4883">
+	<meta itemprop="dateModified" content="2026-10-29T22:01:14+01:00">
+	<meta itemprop="wordCount" content="5400">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Command-line options">
 	<meta name="twitter:description" content="Static command-line configuration options.">
@@ -102,15 +102,15 @@
         <div class="td-version-menu dropdown">
   <a class="nav-link dropdown-toggle td-version-menu__title" href="#" role="button"
     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <span class="td-version-menu__title-text">v0.16 (latest)</span>
+    <span class="td-version-menu__title-text">v0.17 (latest)</span>
   </a>
   <ul class="dropdown-menu">
     <li>
-        <a class="dropdown-item" href="/v0.17/docs">v0.17 (alpha)</a>
+        <a class="dropdown-item" href="/v0.17/docs">v0.17 (latest)</a>
         
       </li>
     <li>
-        <a class="dropdown-item" href="/v0.16/docs">v0.16 (latest)</a>
+        <a class="dropdown-item" href="/v0.16/docs">v0.16</a>
         
       </li>
     <li>
@@ -207,6 +207,10 @@
     <a href="/docs/overview/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsoverview"><span class="">Overview</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgetting-started-li">
     <a href="/docs/getting-started/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsgetting-started"><span class="">Getting Started</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmigration-guide-li">
+    <a href="/docs/migration-guide/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsmigration-guide"><span class="">Migration Guide</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsrelease-schedule-li">
+    <a href="/docs/release-schedule/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsrelease-schedule"><span class="">Release Schedule</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docsconfiguration-li">
     <a href="/docs/configuration/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsconfiguration"><span class="">Configuration</span></a>
     <ul class="ul-2 foldable">
@@ -256,6 +260,7 @@
         <li><a href="#backend-shards">backend-shards</a></li>
         <li><a href="#buckets-response-time">buckets-response-time</a></li>
         <li><a href="#configmap">configmap</a></li>
+        <li><a href="#configuration-class">configuration-class</a></li>
         <li><a href="#default-backend-service">default-backend-service</a></li>
         <li><a href="#default-ssl-certificate">default-ssl-certificate</a></li>
         <li><a href="#disable-api-warnings">disable-api-warnings</a></li>
@@ -267,6 +272,7 @@
         <li><a href="#force-namespace-isolation">force-namespace-isolation</a></li>
         <li><a href="#haproxy-grace-period">haproxy-grace-period</a></li>
         <li><a href="#ingress-class">Ingress Class</a></li>
+        <li><a href="#ip-mode">ip-mode</a></li>
         <li><a href="#kubeconfig">kubeconfig</a></li>
         <li><a href="#local-filesystem-prefix">local-filesystem-prefix</a></li>
         <li><a href="#logging">Logging</a></li>
@@ -278,6 +284,7 @@
         <li><a href="#rate-limit-update">rate-limit-update</a></li>
         <li><a href="#reload-interval">reload-interval</a></li>
         <li><a href="#reload-retry">reload-retry</a></li>
+        <li><a href="#reload-on-configmap-change">reload-on-configmap-change</a></li>
         <li><a href="#reload-strategy">reload-strategy</a></li>
         <li><a href="#report-node-internal-ip-address">report-node-internal-ip-address</a></li>
         <li><a href="#shutdown-timeout">shutdown-timeout</a></li>
@@ -296,6 +303,7 @@
         <li><a href="#wait-before-shutdown">wait-before-shutdown</a></li>
         <li><a href="#wait-before-update">wait-before-update</a></li>
         <li><a href="#watch-gateway">watch-gateway</a></li>
+        <li><a href="#watch-ingress">watch-ingress</a></li>
         <li><a href="#watch-namespace">watch-namespace</a></li>
       </ul>
     </li>
@@ -392,7 +400,7 @@
 			<tr>
 					<td><a href="#annotations-prefix"><code>--annotations-prefix</code></a></td>
 					<td>prefix list without <code>/</code></td>
-					<td><code>haproxy-ingress.github.io,ingress.kubernetes.io</code></td>
+					<td><code>n42-gateway.github.io,</code><br/><code>haproxy-ingress.github.io,</code><br/><code>ingress.kubernetes.io</code></td>
 					<td>v0.8</td>
 			</tr>
 			<tr>
@@ -430,6 +438,12 @@
 					<td>suffix</td>
 					<td><code>&quot;&quot;</code></td>
 					<td>v0.12</td>
+			</tr>
+			<tr>
+					<td><a href="#configuration-class"><code>--configuration-class</code></a></td>
+					<td>name</td>
+					<td><code>&quot;&quot;</code></td>
+					<td>v0.17</td>
 			</tr>
 			<tr>
 					<td><a href="#default-backend-service"><code>--default-backend-service</code></a></td>
@@ -476,7 +490,7 @@
 			<tr>
 					<td><a href="#election-id"><code>--election-id</code></a></td>
 					<td>identifier</td>
-					<td><code>ingress-controller-leader</code></td>
+					<td><code>class-%s.n42-gateway.github.io</code></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -490,6 +504,12 @@
 					<td>[true|false]</td>
 					<td><code>false</code></td>
 					<td></td>
+			</tr>
+			<tr>
+					<td><a href="#ingress-class"><code>--full-controller-name</code></a></td>
+					<td>fully qualified name</td>
+					<td></td>
+					<td>v0.17</td>
 			</tr>
 			<tr>
 					<td><a href="#haproxy-grace-period"><code>--haproxy-grace-period</code></a></td>
@@ -518,7 +538,7 @@
 			<tr>
 					<td><a href="#ingress-class"><code>--ingress-class</code></a></td>
 					<td>name</td>
-					<td><code>haproxy</code></td>
+					<td><code>n42</code></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -526,6 +546,12 @@
 					<td>[true|false]</td>
 					<td><code>false</code></td>
 					<td>v0.13.5</td>
+			</tr>
+			<tr>
+					<td><a href="#ip-mode"><code>--ip-mode</code></a></td>
+					<td>[v4|v6|v4v6|lo|node|auto]</td>
+					<td><code>auto</code></td>
+					<td>v0.17</td>
 			</tr>
 			<tr>
 					<td><a href="#kubeconfig"><code>--kubeconfig</code></a></td>
@@ -634,6 +660,12 @@
 					<td>time</td>
 					<td><code>30s</code></td>
 					<td>v0.15</td>
+			</tr>
+			<tr>
+					<td><a href="#reload-on-configmap-change"><code>--reload-on-configmap-change</code></a></td>
+					<td>namespace/name[,&hellip;]</td>
+					<td></td>
+					<td>v0.17</td>
 			</tr>
 			<tr>
 					<td><a href="#reload-strategy"><code>--reload-strategy</code></a></td>
@@ -750,6 +782,12 @@
 					<td>v0.13</td>
 			</tr>
 			<tr>
+					<td><a href="#watch-ingress"><code>--watch-ingress</code></a></td>
+					<td>[true|false]</td>
+					<td><code>true</code></td>
+					<td>v0.17</td>
+			</tr>
+			<tr>
 					<td><a href="#ingress-class"><code>--watch-ingress-without-class</code></a></td>
 					<td>[true|false]</td>
 					<td><code>false</code></td>
@@ -790,7 +828,7 @@ against a server which implements the acme protocol, version 2.</p>
 </ul>
 <p><code>--allow-cross-namespace</code> argument, if added, will allow reading secrets from one namespace to an
 ingress resource of another namespace. The default behavior is to deny such cross namespace reading.
-This adds a breaking change from <code>v0.4</code> to <code>v0.5</code> on <code>haproxy-ingress.github.io/auth-tls-secret</code>
+This adds a breaking change from <code>v0.4</code> to <code>v0.5</code> on <code>n42-gateway.github.io/auth-tls-secret</code>
 annotation, where cross namespace reading were allowed without any configuration.</p>
 <p>See also:</p>
 <ul>
@@ -802,9 +840,13 @@ annotation, where cross namespace reading were allowed without any configuration
 <li><code>--annotations-prefix</code></li>
 </ul>
 <p>Configures a comma-separated list of annotations prefix that the controller should look for when
-parsing services and ingress objects. The default value is <code>haproxy-ingress.github.io,ingress.kubernetes.io</code>.
-The default configuration means declare eg a SSL Redirect annotation with
-<code>haproxy-ingress.github.io/ssl-redirect: &quot;true&quot;</code> or <code>ingress.kubernetes.io/ssl-redirect: &quot;true&quot;</code>.</p>
+parsing services and ingress objects. The default value is <code>n42-gateway.github.io,haproxy-ingress.github.io,ingress.kubernetes.io</code>.
+The default configuration means that any of the following configurations will declare SSL Redirect as <code>true</code>:</p>
+<ul>
+<li><code>n42-gateway.github.io/ssl-redirect: &quot;true&quot;</code></li>
+<li><code>haproxy-ingress.github.io/ssl-redirect: &quot;true&quot;</code></li>
+<li><code>ingress.kubernetes.io/ssl-redirect: &quot;true&quot;</code></li>
+</ul>
 <p>The order of the declaration is used to prioritize one of them if the same configuration key is
 declared twice - if two distinct prefix is used to configure the same key in the same ingress or
 service resource, the value of the annotation with the prefix that was configured first in this
@@ -836,7 +878,7 @@ services.</p>
 <ul>
 <li><code>--buckets-response-time</code></li>
 </ul>
-<p>Configures the buckets of the histogram <code>haproxyingress_haproxy_response_time_seconds</code>, used to compute the response time of the haproxy&rsquo;s admin socket. The response time unit is in seconds. The default value is <code>.0005,.001,.002,.005,.01</code> (<code>500µs</code>, <code>1ms</code>, <code>2ms</code>, <code>5ms</code>, <code>10ms</code>) if not configured.</p>
+<p>Configures the buckets of the histogram <code>n42gateway_haproxy_response_time_seconds</code>, used to compute the response time of the haproxy&rsquo;s admin socket. The response time unit is in seconds. The default value is <code>.0005,.001,.002,.005,.01</code> (<code>500µs</code>, <code>1ms</code>, <code>2ms</code>, <code>5ms</code>, <code>10ms</code>) if not configured.</p>
 <hr>
 <h3 id="configmap">configmap<a class="td-heading-self-link" href="#configmap" aria-label="Heading self-link"></a></h3>
 <ul>
@@ -848,6 +890,17 @@ silently fail.  Version 0.13 and later will crash if the ConfigMap is unreadable
 <p>See also:</p>
 <ul>
 <li><a href="https://github.com/n42-gateway/n42-gateway/blob/master/examples/custom-configuration/README.md"target="_blank" rel="noopener">custom-configuration example using <code>--configmap</code></a></li>
+</ul>
+<h3 id="configuration-class">configuration-class<a class="td-heading-self-link" href="#configuration-class" aria-label="Heading self-link"></a></h3>
+<ul>
+<li><code>--configuration-class</code></li>
+</ul>
+<p>Defines the name of an additional class to route through this controller. Ingress or Gateway API resources using this class name are added to the final HAProxy configuration.</p>
+<p>This option merges the configuration of the additional class with the primary configuration defined via <code>--ingress-class</code> and <code>--controller-class</code> options. This is however a &ldquo;read only&rdquo; option: Ingress and Gateway API resources using this additional class are added to the HAProxy configuration, but their status are not updated, which avoids conflict with other controller sharing this same class.</p>
+<p>See also:</p>
+<ul>
+<li><a href="#ingress-class">Ingress and Gateway API class</a></li>
+<li><a href="/docs/migration-guide/">Migration guide</a></li>
 </ul>
 <hr>
 <h3 id="default-backend-service">default-backend-service<a class="td-heading-self-link" href="#default-backend-service" aria-label="Heading self-link"></a></h3>
@@ -863,7 +916,7 @@ hostname, or the requested path doesn&rsquo;t match any location within the desi
 <li><code>--default-ssl-certificate</code></li>
 </ul>
 <p>Defines the <code>namespace/secretname</code> of the default certificate that should be used if ingress
-resources using TLS configuration doesn&rsquo;t provide it&rsquo;s own certificate.  A filename prefixed
+resources using TLS configuration doesn&rsquo;t provide its own certificate.  A filename prefixed
 with <code>file://</code> can be used, containing both certificate and private key in PEM format, eg
 <code>file:///dir/crt.pem</code>.</p>
 <p>A self-signed fake certificate is used if not declared, the secret or the file is not found.</p>
@@ -897,7 +950,7 @@ deprecation. The default behavior is to log all API server warnings.</p>
 <li><code>--disable-pod-list</code></li>
 </ul>
 <p>Since v0.11, deprecated since v0.15</p>
-<p>Disables in memory pod list and also pod watch for changes. Pod list and watch is used by the <code>drain-support</code> and <code>assign-backend-server-id</code> options, which will not work if pod list is disabled. Blue/green and <code>session-cookie-value-strategy</code> set to <code>pod-uid</code> also use pod list if enabled, otherwise k8s api is called if needed. The default value is <code>false</code>, which means pods will be watched and listed in memory. Since v0.15 all the listers are managed by controller-runtime, making this option deprecated.</p>
+<p>Disables in memory pod list and also pod watch for changes. Pod list and watch is used by the <code>drain-support</code> and <code>assign-backend-server-id</code> options, which will not work if pod list is disabled. Blue/green and <code>session-cookie-value-strategy</code> set to <code>pod-uid</code> also use pod list if enabled; otherwise, k8s api is called if needed. The default value is <code>false</code>, which means pods will be watched and listed in memory. Since v0.15 all the listers are managed by controller-runtime, making this option deprecated.</p>
 <hr>
 <h3 id="election-id">election-id<a class="td-heading-self-link" href="#election-id" aria-label="Heading self-link"></a></h3>
 <ul>
@@ -905,13 +958,13 @@ deprecation. The default behavior is to log all API server warnings.</p>
 </ul>
 <p>The ID to be used for electing ingress controller leader. A leader needs to be elected in the following use cases:</p>
 <ul>
-<li>Ingress Status update, see <a href="#update-status"><code>--update-status</code></a></li>
+<li>Address update on Ingress and Gateway API status, see <a href="#update-status"><code>--update-status</code></a></li>
 <li>Embedded Acme signer, see <a href="#acme">acme</a></li>
 <li>Gateway API, see <a href="#watch-gateway"><code>--watch-gateway</code></a></li>
 </ul>
-<p>Election ID configuration has no efect if none of Ingress Status update, Embedded Acme signer, or Gateway API are enabled.</p>
+<p>Election ID configuration has no effect if none of Address status update, Embedded Acme signer, or Gateway API are enabled.</p>
 <p>Since v0.15 a <code>%s</code> placeholder is used to define where the IngressClass value should be added to the election ID. Up to v0.14 the IngressClass was concatenated in the end of the provided value to compose the real election ID value. Ingress class is added to the election ID name to avoid conflict when two or more N42 Gateway controllers are running in the same cluster.</p>
-<p>Election ID defaults to <code>class-%s.haproxy-ingress.github.io</code> if not configured, which is rendered to <code>class-haproxy.haproxy-ingress.github.io</code> if the IngressClass is not changed from the default value.</p>
+<p>Election ID defaults to <code>class-%s.n42-gateway.github.io</code> if not configured, which is rendered to <code>class-n42.n42-gateway.github.io</code> if the IngressClass is not changed from the default value.</p>
 <hr>
 <h3 id="enable-endpointslices-api">enable-endpointslices-api<a class="td-heading-self-link" href="#enable-endpointslices-api" aria-label="Heading self-link"></a></h3>
 <ul>
@@ -961,13 +1014,16 @@ add the command-line option <code>--watch-ingress-without-class</code> to also l
 older controller version.</p>
 <ul>
 <li><code>--ingress-class</code>: defines the value of <code>kubernetes.io/ingress.class</code> annotation this controller
-should listen to. The default value is <code>haproxy</code> if not declared.</li>
+should listen to. The default value is <code>n42</code> if not declared.</li>
 <li><code>--controller-class</code>: by default, N42 Gateway will watch IngressClasses whose
-<code>spec.controller</code> name is <code>haproxy-ingress.github.io/controller</code>. All ingress resources that
+<code>spec.controller</code> name is <code>n42-gateway.github.io/controller</code>. All ingress resources that
 link to these IngressClasses will be added to the configuration. The <code>--controller-class</code>
 command-line option customizes the controller name, allowing to run more than one N42 Gateway
 in the same cluster. Configuring <code>--controller-class=staging</code> would listen to IngressClasses whose
-controller name is <code>haproxy-ingress.github.io/controller/staging</code>.</li>
+controller name is <code>n42-gateway.github.io/controller/staging</code>.</li>
+<li><code>--full-controller-name</code>: Same as <code>--controller-class</code>, but defines the fully qualified controller
+name instead of just its suffix. <code>--controller-class</code> is ignored if this option is configured, and
+<code>n42-gateway.github.io/controller</code> is used by default if both options are missing.</li>
 <li><code>--ingress-class-precedence</code>: defines if IngressClass resource should take precedence over
 kubernetes.io/ingress.class annotation if both are defined and conflicting.</li>
 <li><code>--watch-ingress-without-class</code>: defines if this controller should also listen to ingress resources
@@ -982,6 +1038,26 @@ annotation and class name.</li>
 <ul>
 <li><a href="/docs/configuration/keys/#class-matter">Class matter</a> in the Configuration Keys doc</li>
 <li><a href="https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-class"target="_blank" rel="noopener">https://kubernetes.io/docs/concepts/services-networking/ingress/#ingress-class</a></li>
+</ul>
+<hr>
+<h3 id="ip-mode">ip-mode<a class="td-heading-self-link" href="#ip-mode" aria-label="Heading self-link"></a></h3>
+<ul>
+<li><code>--ip-mode</code></li>
+</ul>
+<p>Since v0.17</p>
+<p>Defines the IP mode used on frontends (listening bind) if not configured in the frontend binding, and loopback addresses created by N42 Gateway (auth-proxy and empty slots). Defaults to <code>auto</code> if not configured.</p>
+<p>The following options are available:</p>
+<ul>
+<li><code>v4</code>: uses only IPv4 on default listening bind configurations, and IPv4 on loopback addresses.</li>
+<li><code>v6</code>: uses only IPv6 on default listening bind configurations, and IPv6 on loopback addresses.</li>
+<li><code>v4v6</code>: uses both IPv4 and IPv6 on default listening bind configurations, and IPv4 on loopback addresses.</li>
+<li><code>lo</code>: uses IP addresses of the loopback interface to determine the IP mode. The initialization fails in case of a failure finding and reading the loopback interface.</li>
+<li><code>node</code>: uses both Internal and External IP addresses of the Node where controller is running to determine the IP mode. The initialization fails in case the node status cannot be read.</li>
+<li><code>auto</code>: same as node, but defaults to IPv4 instead of failing the initialization in case the node status cannot be read.</li>
+</ul>
+<p>See also:</p>
+<ul>
+<li><a href="/docs/configuration/keys/#bind">Bind</a> configuration keys</li>
 </ul>
 <hr>
 <h3 id="kubeconfig">kubeconfig<a class="td-heading-self-link" href="#kubeconfig" aria-label="Heading self-link"></a></h3>
@@ -1068,8 +1144,8 @@ remove old configuration files. If <code>0</code>, the default value, a single <
 <li><code>--publish-address</code></li>
 </ul>
 <p>Since v0.15</p>
-<p>Defines a comma separated list of hostname or IP addresses that should be used to configure
-ingress status. This option cannot be used if <a href="#publish-service"><code>--publish-service</code></a> is configured.</p>
+<p>Defines a comma separated list of hostname or IP addresses that should be used to configure address status
+on Ingress and Gateway API. This option cannot be used if <a href="#publish-service"><code>--publish-service</code></a> is configured.</p>
 <p>See also:</p>
 <ul>
 <li><a href="#update-status"><code>--update-status</code></a> command-line option</li>
@@ -1080,7 +1156,7 @@ ingress status. This option cannot be used if <a href="#publish-service"><code>-
 <ul>
 <li><code>--publish-service</code></li>
 </ul>
-<p>Some infrastructure tools like <code>external-DNS</code> relay in the ingress status to created access routes to the services exposed with ingress object.</p>
+<p>Some infrastructure tools like <code>external-DNS</code> relay in the address from Ingress or Gateway API status to created access routes to the services exposed with ingress object.</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">networking.k8s.io/v1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Ingress</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nn">...</span><span class="w">
@@ -1088,7 +1164,7 @@ ingress status. This option cannot be used if <a href="#publish-service"><code>-
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">loadBalancer</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">ingress</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">hostname</span><span class="p">:</span><span class="w"> </span><span class="l">&lt;ingressControllerLoadbalancerFQDN&gt;</span><span class="w">
-</span></span></span></code></pre></div><p>Use <code>--publish-service=namespace/servicename</code> to indicate the services fronting the ingress controller. The controller mirrors the address of this service&rsquo;s endpoints to the load-balancer status of all Ingress objects it satisfies. This option cannot be used if <a href="#publish-address"><code>--publish-address</code></a> is configured.</p>
+</span></span></span></code></pre></div><p>Use <code>--publish-service=namespace/servicename</code> to indicate the service fronting the ingress controller. The controller mirrors the address of this service&rsquo;s endpoints to the load-balancer status of all Ingress objects it satisfies, as well as the addresses status from Gateway API resources. This option cannot be used if <a href="#publish-address"><code>--publish-address</code></a> is configured.</p>
 <p>See also:</p>
 <ul>
 <li><a href="#update-status"><code>--update-status</code></a> command-line option</li>
@@ -1133,6 +1209,17 @@ one will delay up to the configured duration to be reflected by HAProxy.</p>
 </ul>
 <p>How long N42 Gateway should wait before trying to reload HAProxy if an error happens. Defaults to <code>30s</code>.</p>
 <hr>
+<h3 id="reload-on-configmap-change">reload-on-configmap-change<a class="td-heading-self-link" href="#reload-on-configmap-change" aria-label="Heading self-link"></a></h3>
+<ul>
+<li><code>--reload-on-configmap-change</code></li>
+</ul>
+<p>Since v0.17</p>
+<p>Comma-separated list of ConfigMaps in <code>namespace/name</code> format that trigger a full HAProxy reload
+when their content changes. The ConfigMaps must be mounted as volumes in the controller pod so that
+Kubernetes propagates file updates to the container automatically.</p>
+<p>Use this flag when auxiliary configuration (e.g. a sidecar&rsquo;s config file) is delivered via a
+mounted ConfigMap volume and HAProxy must reload to pick up the new content.</p>
+<hr>
 <h3 id="reload-strategy">reload-strategy<a class="td-heading-self-link" href="#reload-strategy" aria-label="Heading self-link"></a></h3>
 <ul>
 <li><code>--reload-strategy</code></li>
@@ -1142,7 +1229,7 @@ HAProxy should use. The following options are available:</p>
 <ul>
 <li><code>native</code>: Uses native HAProxy reload option <code>-sf</code>.</li>
 <li><code>reusesocket</code>: (starting on v0.6) Uses HAProxy <code>-x</code> command-line option to pass the listening sockets between old and new HAProxy process, allowing hitless reloads. This is the default option since v0.8.</li>
-<li><code>multibinder</code>: (deprecated on v0.6) Uses GitHub&rsquo;s <a href="https://github.com/github/multibinder"target="_blank" rel="noopener">multibinder</a>. This <a href="https://githubengineering.com/glb-part-2-haproxy-zero-downtime-zero-delay-reloads-with-multibinder/"target="_blank" rel="noopener">link</a>
+<li><code>multibinder</code>: (deprecated on v0.6) Uses GitHub&rsquo;s <a href="https://github.com/github/multibinder"target="_blank" rel="noopener">multibinder</a>. <a href="https://githubengineering.com/glb-part-2-haproxy-zero-downtime-zero-delay-reloads-with-multibinder/"target="_blank" rel="noopener">GLB part 2: HAProxy zero-downtime, zero-delay reloads with multibinder</a>
 describes how it works.</li>
 </ul>
 <hr>
@@ -1150,8 +1237,7 @@ describes how it works.</li>
 <ul>
 <li><code>--report-node-internal-ip-address</code></li>
 </ul>
-<p>Sets whether the node&rsquo;s IP address returned in the ingress status should be the node&rsquo;s internal
-instead of the external IP address. Defaults to <code>false</code>. This option is ignored if either <a href="#publish-service"><code>--publish-service</code></a> or <a href="#publish-address"><code>--publish-address</code></a> are configured.</p>
+<p>Sets whether the node&rsquo;s IP address returned in the Ingress and Gateway API status should be the node&rsquo;s internal instead of the external IP address. Defaults to <code>false</code>. This option is ignored if either <a href="#publish-service"><code>--publish-service</code></a> or <a href="#publish-address"><code>--publish-address</code></a> are configured.</p>
 <p>See also:</p>
 <ul>
 <li><a href="#update-status"><code>-update-status</code></a> command-line option</li>
@@ -1217,7 +1303,7 @@ option, because the default value builds the server name using a numeric sequenc
 <li><code>--healthz-port</code>: (deprecated since v0.15) Defines the port number N42 Gateway should listen to. Use <code>--healthz-addr</code> instead. Defaults to <code>10254</code>.</li>
 <li><code>--profiling</code>: Configures if the profiling URI should be enabled. Defaults to <code>true</code>.</li>
 <li><code>--ready-check-path</code>: Defines the URL to be used as a readiness check for N42 Gateway. Defaults to <code>/readyz</code>.</li>
-<li><code>--stats-collect-processing-period</code>: Defines the interval between two consecutive readings of haproxy&rsquo;s <code>Idle_pct</code>, used to generate <code>haproxy_processing_seconds_total</code> metric. haproxy updates Idle_pct every <code>500ms</code>, which makes that the best configuration value, and it&rsquo;s also the default if not configured. Values higher than <code>500ms</code> will produce a less accurate collect. Change to 0 (zero) to disable this metric.</li>
+<li><code>--stats-collect-processing-period</code>: Defines the interval between two consecutive readings of haproxy&rsquo;s <code>Idle_pct</code>, used to generate <code>haproxy_processing_seconds_total</code> metric. haproxy updates Idle_pct every <code>500ms</code>, which makes that the best configuration value, and it&rsquo;s also the default if not configured. Values greater than <code>500ms</code> will produce a less accurate collect. Change to 0 (zero) to disable this metric.</li>
 <li><code>--stop-handler</code>: Allows to stop the controller via a POST request to <code>&lt;host&gt;:&lt;healthzport&gt;/stop</code> endpoint. Default value is <code>false</code>.</li>
 </ul>
 <hr>
@@ -1303,9 +1389,10 @@ it.</p>
 <ul>
 <li><code>--update-status</code></li>
 </ul>
-<p>Indicates whether the ingress controller should update the <code>status</code> attribute of all the Ingress
-resources that this controller is tracking. The default value is <code>true</code>. Ingress status is updated
-with the external IPs of the ingress endpoints, and these IPs can be generated on distinct ways:</p>
+<p>Indicates whether the ingress controller should update the Address status attribute of all the Ingress
+and Gateway API resources that this controller is tracking. The default value is <code>true</code>. Ingress and
+GatewayAPI status are updated with the external IPs of the ingress endpoints, and these IPs can be
+generated on distinct ways:</p>
 <ul>
 <li>Configuring <a href="#publish-service"><code>--publish-service</code></a> with a Kubernetes service resource name
 fronting the ingress controller pods</li>
@@ -1313,7 +1400,8 @@ fronting the ingress controller pods</li>
 <li>Node IP where ingress controllers are running are used if neither <code>--publish-service</code> nor <code>--publish-address</code> are configured. Node&rsquo;s External IP is used by default, add <a href="#report-node-internal-ip-address"><code>--report-node-internal-ip-address</code></a> to use internal IP instead.</li>
 </ul>
 <p>When enabled, <code>--update-status</code> enforces a leader election. A leader must be elected to update
-Ingress API. See also <a href="#election-id"><code>--election-id</code></a>.</p>
+Ingress and Gateway API. See also <a href="#election-id"><code>--election-id</code></a>.</p>
+<p>Note that other Gateway API status are always updated despite of the <code>--update-status</code> configuration.</p>
 <p>See also:</p>
 <ul>
 <li><a href="#publish-service"><code>--publish-service</code></a> command-line option</li>
@@ -1342,7 +1430,7 @@ resources that this controller is tracking when the controller is being stopped.
 applied. Default value is <code>false</code>, which means the validation will only happen when HAProxy needs to
 be reloaded.</p>
 <p>If validation fails, N42 Gateway will log the error and set the metric
-<code>haproxyingress_update_success</code> to zero, indicating failure.</p>
+<code>n42gateway_update_success</code> to zero, indicating failure.</p>
 <hr>
 <h3 id="verify-hostname">verify-hostname<a class="td-heading-self-link" href="#verify-hostname" aria-label="Heading self-link"></a></h3>
 <ul>
@@ -1368,7 +1456,7 @@ the certificate declared in the <code>secretName</code> ignoring if the certific
 <p>If argument <code>--wait-before-shutdown</code> is defined, controller will wait defined time in seconds
 before it starts shutting down components when SIGTERM was received. By default, it&rsquo;s 0, which means
 the controller starts shutting down itself right after signal was sent.</p>
-<p>This option, along with <a href="#shutdown-timeout"><code>--shutdown-timeout</code></a>, should be lesser than the controller&rsquo;s pod grace period, otherwise controller should be SIGKILLed before its timeout expires.</p>
+<p>This option, along with <a href="#shutdown-timeout"><code>--shutdown-timeout</code></a>, should be less than the controller&rsquo;s pod grace period; otherwise, controller should be SIGKILLed before its timeout expires.</p>
 <p>See also:</p>
 <ul>
 <li><a href="#shutdown-timeout"><code>--shutdown-timeout</code></a> command-line option.</li>
@@ -1395,6 +1483,13 @@ restarted if the CRDs are installed after starting the controller. See also the 
 configuration <a href="/docs/configuration/gateway-api/">doc</a>.</p>
 <p>When enabled, <code>--watch-gateway</code> enforces a leader election. A leader must be elected to update Gateway API status. See also <a href="#election-id"><code>--election-id</code></a>.</p>
 <hr>
+<h3 id="watch-ingress">watch-ingress<a class="td-heading-self-link" href="#watch-ingress" aria-label="Heading self-link"></a></h3>
+<ul>
+<li><code>--watch-ingress</code></li>
+</ul>
+<p>Since v0.17</p>
+<p>Enables Ingress API watch and parse. This option is enabled by default. Add <code>--watch-ingress=false</code> option to instruct the controller to not watch, parse and synchronize any ingress resource. Disabling this configuration is similar to not have neither an ingress class nor the ingress class annotation configured, with the advantage of saving memory by not caching or watching ingress resources.</p>
+<hr>
 <h3 id="watch-namespace">watch-namespace<a class="td-heading-self-link" href="#watch-namespace" aria-label="Heading self-link"></a></h3>
 <ul>
 <li><code>--watch-namespace</code></li>
@@ -1404,7 +1499,7 @@ configuration <a href="/docs/configuration/gateway-api/">doc</a>.</p>
 single namespace.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified June 14, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/3703cc363e7d4e0255b23889ee87a71bafee8ee2">n42: n42 gateway name migration in documentation (3703cc36)</a>
+  Last modified October 29, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/ac0900bdfdf5c0f48fce4ce5e502832d52840caf">feat: add --reload-on-configmap-change flag to trigger HAProxy reload (#1564) (ac0900bd)</a>
 </div>
 
 </div>

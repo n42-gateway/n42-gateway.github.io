@@ -3,28 +3,34 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>/docs/overview/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-10-14T02:39:40+02:00</lastmod>
   </url><url>
     <loc>/docs/configuration/gateway-api/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-09-12T09:46:35-03:00</lastmod>
   </url><url>
     <loc>/docs/getting-started/</loc>
-    <lastmod>2026-11-25T07:37:46-03:00</lastmod>
+    <lastmod>2026-11-30T08:50:53-03:00</lastmod>
   </url><url>
     <loc>/docs/configuration/keys/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-11-01T12:21:09+00:00</lastmod>
+  </url><url>
+    <loc>/docs/migration-guide/</loc>
+    <lastmod>2026-08-22T11:28:44-03:00</lastmod>
   </url><url>
     <loc>/docs/configuration/command-line/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-10-29T22:01:14+01:00</lastmod>
+  </url><url>
+    <loc>/docs/release-schedule/</loc>
+    <lastmod>2026-11-30T08:14:57-03:00</lastmod>
   </url><url>
     <loc>/docs/configuration/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
-  </url><url>
-    <loc>/docs/faq/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-11-30T08:14:57-03:00</lastmod>
   </url><url>
     <loc>/docs/configuration/template/</loc>
     <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+  </url><url>
+    <loc>/docs/faq/</loc>
+    <lastmod>2026-11-30T08:14:57-03:00</lastmod>
   </url><url>
     <loc>/docs/contribution-guidelines/</loc>
     <lastmod>2026-06-09T08:16:41-03:00</lastmod>
@@ -36,7 +42,7 @@
     <lastmod>2026-06-09T08:16:41-03:00</lastmod>
   </url><url>
     <loc>/examples/blue-green/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-08-22T10:57:47-03:00</lastmod>
   </url><url>
     <loc>/community/</loc>
     <lastmod>2019-10-20T17:06:54-03:00</lastmod>
@@ -45,13 +51,13 @@
     <lastmod>2026-06-14T09:20:40-03:00</lastmod>
   </url><url>
     <loc>/examples/external-haproxy/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-09-12T09:46:35-03:00</lastmod>
   </url><url>
     <loc>/examples/metrics/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-09-12T09:46:35-03:00</lastmod>
   </url><url>
     <loc>/examples/modsecurity/</loc>
-    <lastmod>2026-06-14T09:20:40-03:00</lastmod>
+    <lastmod>2026-09-12T09:46:35-03:00</lastmod>
   </url><url>
     <loc>/</loc>
     <lastmod>2026-06-09T08:16:41-03:00</lastmod>

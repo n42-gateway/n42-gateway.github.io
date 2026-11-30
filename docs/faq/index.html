@@ -48,7 +48,7 @@
 
 	<meta itemprop="name" content="FAQ">
 	<meta itemprop="description" content="A bit of history and some of the most asked questions.">
-	<meta itemprop="dateModified" content="2026-06-14T09:20:40-03:00">
+	<meta itemprop="dateModified" content="2026-11-30T08:14:57-03:00">
 	<meta itemprop="wordCount" content="1648">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="FAQ">
@@ -100,15 +100,15 @@
         <div class="td-version-menu dropdown">
   <a class="nav-link dropdown-toggle td-version-menu__title" href="#" role="button"
     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <span class="td-version-menu__title-text">v0.16 (latest)</span>
+    <span class="td-version-menu__title-text">v0.17 (latest)</span>
   </a>
   <ul class="dropdown-menu">
     <li>
-        <a class="dropdown-item" href="/v0.17/docs">v0.17 (alpha)</a>
+        <a class="dropdown-item" href="/v0.17/docs">v0.17 (latest)</a>
         
       </li>
     <li>
-        <a class="dropdown-item" href="/v0.16/docs">v0.16 (latest)</a>
+        <a class="dropdown-item" href="/v0.16/docs">v0.16</a>
         
       </li>
     <li>
@@ -205,6 +205,10 @@
     <a href="/docs/overview/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsoverview"><span class="">Overview</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgetting-started-li">
     <a href="/docs/getting-started/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsgetting-started"><span class="">Getting Started</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmigration-guide-li">
+    <a href="/docs/migration-guide/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsmigration-guide"><span class="">Migration Guide</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsrelease-schedule-li">
+    <a href="/docs/release-schedule/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsrelease-schedule"><span class="">Release Schedule</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child" id="m-docsconfiguration-li">
     <a href="/docs/configuration/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsconfiguration"><span class="">Configuration</span></a>
     <ul class="ul-2 foldable">
@@ -318,8 +322,8 @@
 <h3 id="how-to-track-the-proxy-performance">How to track the proxy performance?<a class="td-heading-self-link" href="#how-to-track-the-proxy-performance" aria-label="Heading self-link"></a></h3>
 <p>N42 Gateway has some useful <a href="/examples/metrics/">metrics</a> and also a suggested <a href="https://grafana.com/grafana/dashboards/12056"target="_blank" rel="noopener">Grafana dashboard</a>. Two of these metrics help to analyze how HAProxy is performing and must be tracked on mission-critical deployments. These metrics can be read from <code>&lt;controller&gt;:10254/metrics</code> using Prometheus or a compatible tool:</p>
 <ul>
-<li><code>haproxyingress_haproxy_processing_seconds_total</code> is a counter that uses <code>Idle_pct</code> from HAProxy&rsquo;s <code>show info</code> to calculate the number of seconds HAProxy spent doing something on its event loop. Using this metric is much more accurate than reading directly from <code>Idle_pct</code>, because N42 Gateway reads this value frequently, see <a href="/docs/configuration/command-line/#stats"><code>--stats-collect-processing-period</code></a>, and will consider the spikes. Use this metric with the <code>rate()</code> function to find the actual rate. Rates close to 1 (one) means that HAProxy is very close to being saturated.</li>
-<li><code>haproxyingress_haproxy_response_time_seconds</code> is a histogram with the response time of calls to the admin socket. Dividing the <code>rate()</code> of the <code>_sum</code> counter by the <code>rate()</code> of the <code>_count</code> counter, filtered by <code>command=&quot;show_info&quot;</code> label, will give the amount of time HAProxy takes to answer the <code>show info</code> command. This should be below <code>1ms</code> most of the time, higher values suggest a saturated proxy or a noisy neighborhood stealing CPU from the proxy. The buckets of this histogram can be configured using <a href="/docs/configuration/command-line/#buckets-response-time"><code>--buckets-response-time</code></a>. Here is the full promql to calculate the response time: <code>rate(haproxyingress_haproxy_response_time_seconds_sum{command=&quot;show_info&quot;}[1m]) / rate(haproxyingress_haproxy_response_time_seconds_count{command=&quot;show_info&quot;}[1m])</code></li>
+<li><code>n42gateway_haproxy_processing_seconds_total</code> is a counter that uses <code>Idle_pct</code> from HAProxy&rsquo;s <code>show info</code> to calculate the number of seconds HAProxy spent doing something on its event loop. Using this metric is much more accurate than reading directly from <code>Idle_pct</code>, because N42 Gateway reads this value frequently, see <a href="/docs/configuration/command-line/#stats"><code>--stats-collect-processing-period</code></a>, and will consider the spikes. Use this metric with the <code>rate()</code> function to find the actual rate. Rates close to 1 (one) means that HAProxy is very close to being saturated.</li>
+<li><code>n42gateway_haproxy_response_time_seconds</code> is a histogram with the response time of calls to the admin socket. Dividing the <code>rate()</code> of the <code>_sum</code> counter by the <code>rate()</code> of the <code>_count</code> counter, filtered by <code>command=&quot;show_info&quot;</code> label, will give the amount of time HAProxy takes to answer the <code>show info</code> command. This should be below <code>1ms</code> most of the time, higher values suggest a saturated proxy or a noisy neighborhood stealing CPU from the proxy. The buckets of this histogram can be configured using <a href="/docs/configuration/command-line/#buckets-response-time"><code>--buckets-response-time</code></a>. Here is the full promql to calculate the response time: <code>rate(n42gateway_haproxy_response_time_seconds_sum{command=&quot;show_info&quot;}[1m]) / rate(n42gateway_haproxy_response_time_seconds_count{command=&quot;show_info&quot;}[1m])</code></li>
 </ul>
 <hr>
 <h3 id="how-to-prioritize-a-feature-request">How to prioritize a feature request?<a class="td-heading-self-link" href="#how-to-prioritize-a-feature-request" aria-label="Heading self-link"></a></h3>
@@ -355,7 +359,7 @@
     
     </div>
 <div class="td-page-meta__lastmod">
-  Last modified June 14, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/3703cc363e7d4e0255b23889ee87a71bafee8ee2">n42: n42 gateway name migration in documentation (3703cc36)</a>
+  Last modified November 30, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/3c8a31efff1ece6aea54d566bc4520c3045fdfe8">docs: release schedule (3c8a31ef)</a>
 </div>
 </div>
 

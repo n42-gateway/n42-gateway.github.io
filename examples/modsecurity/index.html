@@ -46,12 +46,12 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="examples">
-		<meta property="article:modified_time" content="2026-06-14T09:20:40-03:00">
+		<meta property="article:modified_time" content="2026-09-12T09:46:35-03:00">
 
 	<meta itemprop="name" content="ModSecurity">
 	<meta itemprop="description" content="Demonstrate how to configure ModSecurity web application firewall.">
-	<meta itemprop="dateModified" content="2026-06-14T09:20:40-03:00">
-	<meta itemprop="wordCount" content="968">
+	<meta itemprop="dateModified" content="2026-09-12T09:46:35-03:00">
+	<meta itemprop="wordCount" content="952">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="ModSecurity">
 	<meta name="twitter:description" content="Demonstrate how to configure ModSecurity web application firewall.">
@@ -102,15 +102,15 @@
         <div class="td-version-menu dropdown">
   <a class="nav-link dropdown-toggle td-version-menu__title" href="#" role="button"
     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <span class="td-version-menu__title-text">v0.16 (latest)</span>
+    <span class="td-version-menu__title-text">v0.17 (latest)</span>
   </a>
   <ul class="dropdown-menu">
     <li>
-        <a class="dropdown-item" href="/v0.17/docs">v0.17 (alpha)</a>
+        <a class="dropdown-item" href="/v0.17/docs">v0.17 (latest)</a>
         
       </li>
     <li>
-        <a class="dropdown-item" href="/v0.16/docs">v0.16 (latest)</a>
+        <a class="dropdown-item" href="/v0.16/docs">v0.16</a>
         
       </li>
     <li>
@@ -272,8 +272,7 @@ web application firewall on N42 Gateway controller.</p>
 <h2 id="prerequisites">Prerequisites<a class="td-heading-self-link" href="#prerequisites" aria-label="Heading self-link"></a></h2>
 <p>This document has the following prerequisites:</p>
 <ul>
-<li>A Kubernetes cluster with a running N42 Gateway controller. See the <a href="https://github.com/n42-gateway/n42-gateway/tree/master/examples/setup-cluster.md#five-minutes-deployment"target="_blank" rel="noopener">five minutes deployment</a> or the <a href="https://github.com/n42-gateway/n42-gateway/tree/master/examples/deployment"target="_blank" rel="noopener">deployment example</a></li>
-<li><code>ingress-controller</code> namespace, the default of the five minutes deployment</li>
+<li>A Kubernetes cluster with a running N42 Gateway controller. See the <a href="/docs/getting-started/#installation">Getting Started guide</a></li>
 </ul>
 <h2 id="deploying-agent">Deploying agent<a class="td-heading-self-link" href="#deploying-agent" aria-label="Heading self-link"></a></h2>
 <p>A ModSecurity agent can be deployed in a number of ways: as a sidecar container
@@ -291,20 +290,20 @@ deployment.apps/modsecurity-spoa created
     </div>
 </div>
 <p>Check if the agent is up and running:</p>
-<pre tabindex="0"><code>$ kubectl -n ingress-controller get deployment modsecurity-spoa
+<pre tabindex="0"><code>$ kubectl -n n42-gateway-system get deployment modsecurity-spoa
 NAME                     READY     UP-TO-DATE   AVAILABLE  AGE
 modsecurity-spoa         3/3       3            3          7s
 </code></pre><p>You can now create the service that provides a ClusterIP address for the HAProxy ConfigMap.</p>
-<pre tabindex="0"><code>$ kubectl -n ingress-controller expose deployment modsecurity-spoa --port=12345 --type=ClusterIP
+<pre tabindex="0"><code>$ kubectl -n n42-gateway-system expose deployment modsecurity-spoa --port=12345 --type=ClusterIP
 service/modsecurity-spoa exposed
 </code></pre><p>Once the service is created, you can obtain the ClusterIP address to be used later in the ConfigMap.</p>
-<pre tabindex="0"><code>$ kubectl -n ingress-controller get service modsecurity-spoa
+<pre tabindex="0"><code>$ kubectl -n n42-gateway-system get service modsecurity-spoa
 NAME                     TYPE       CLUSTERIP        EXTERNAL-IP  PORT(S)     AGE
 modsecurity-spoa         ClusterIP  172.20.216.246   &lt;none&gt;       12345/TCP   7m
 </code></pre><h2 id="configuring-n42-gateway">Configuring N42 Gateway<a class="td-heading-self-link" href="#configuring-n42-gateway" aria-label="Heading self-link"></a></h2>
 <p>Add the ConfigMap key <code>modsecurity-endpoints</code> with a comma-separated list of <code>IP:port</code>
 of the ModSecurity agent server(s). The default port number of the agent is <code>12345</code>.
-A <code>kubectl -n ingress-controller edit configmap haproxy-ingress</code> should work.</p>
+A <code>kubectl -n n42-gateway-system edit configmap n42-gateway</code> should work.</p>
 <p>Example of a ConfigMap content if the ModSecurity service has a ClusterIP of <code>172.20.216.246</code>:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">v1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">data</span><span class="p">:</span><span class="w">
@@ -324,8 +323,8 @@ No need to use a valid domain, <code>echo.domain</code> below is fine:</p>
 </span></span></span><span class="line"><span class="cl"><span class="go">kind: Ingress
 </span></span></span><span class="line"><span class="cl"><span class="go">metadata:
 </span></span></span><span class="line"><span class="cl"><span class="go">  annotations:
-</span></span></span><span class="line"><span class="cl"><span class="go">    haproxy-ingress.github.io/ssl-redirect: &#34;false&#34;
-</span></span></span><span class="line"><span class="cl"><span class="go">    haproxy-ingress.github.io/waf: &#34;modsecurity&#34;
+</span></span></span><span class="line"><span class="cl"><span class="go">    n42-gateway.github.io/ssl-redirect: &#34;false&#34;
+</span></span></span><span class="line"><span class="cl"><span class="go">    n42-gateway.github.io/waf: &#34;modsecurity&#34;
 </span></span></span><span class="line"><span class="cl"><span class="go">  name: echo
 </span></span></span><span class="line"><span class="cl"><span class="go">spec:
 </span></span></span><span class="line"><span class="cl"><span class="go">  rules:
@@ -357,14 +356,14 @@ Content-Type: text/html
 Request forbidden by administrative rules.
 &lt;/body&gt;&lt;/html&gt;
 </code></pre><p>Check the agent logs:</p>
-<pre tabindex="0"><code>$ kubectl -n ingress-controller get pod -lrun=modsecurity-spoa
+<pre tabindex="0"><code>$ kubectl -n n42-gateway-system get pod -lrun=modsecurity-spoa
 NAME                                READY   STATUS    RESTARTS   AGE
 modsecurity-spoa-6f757ffd88-9qt2f   1/1     Running   0          11m
 modsecurity-spoa-6f757ffd88-vwtzr   1/1     Running   0          11m
 modsecurity-spoa-6f757ffd88-q4rvm   1/1     Running   0          11m
 ...
 
-$ kubectl -n ingress-controller logs --tail=10 modsecurity-spoa-6f757ffd88-9qt2f
+$ kubectl -n n42-gateway-system logs --tail=10 modsecurity-spoa-6f757ffd88-9qt2f
 ...
 1527464273.942819 [00] [client 127.0.0.1] ModSecurity: Access denied with code 403 (phase 2). Matche
 d phrase &#34;etc/passwd&#34; at ARGS:p. [file &#34;/etc/modsecurity/owasp-modsecurity-crs/rules/REQUEST-930-APP
@@ -382,18 +381,18 @@ unique_id &#34;&#34;]
 <pre tabindex="0"><code>$ kubectl apply -f https://n42-gateway.github.io/resources/modsecurity-deployment-auditlog-sidecar.yaml
 deployment &#34;modsecurity-spoa&#34; configured
 </code></pre><p>Now the ModSecurity agent pods will have two containers to get logs from: one for the traditional ModSecurity logs and one for the logs written to the AuditLog file.</p>
-<pre tabindex="0"><code>$ kubectl -n ingress-controller get pod -lrun=modsecurity-spoa
+<pre tabindex="0"><code>$ kubectl -n n42-gateway-system get pod -lrun=modsecurity-spoa
 NAME                                READY   STATUS    RESTARTS   AGE
 modsecurity-spoa-6596c6b444-cht27   2/2     Running   0          14m
 modsecurity-spoa-6596c6b444-kw2tr   2/2     Running   0          14m
 modsecurity-spoa-6596c6b444-mkndw   2/2     Running   0          14m
 </code></pre><h2 id="using-coraza-instead-of-modsecurity">Using Coraza instead of ModSecurity<a class="td-heading-self-link" href="#using-coraza-instead-of-modsecurity" aria-label="Heading self-link"></a></h2>
 <p>Since the maintainers of ModSecurity are dropping support in 2024, <a href="https://coreruleset.org/20211222/talking-about-modsecurity-and-the-new-coraza-waf/"target="_blank" rel="noopener">OWASP has created a replacement called Coraza</a> which is a drop-in replacement for ModSecurity.</p>
-<p>In order to use Coraza, the process is essentially the same as described in the above sections, with a few exceptions. First, in the haproxy-ingress ConfigMap, add the following two additional keys:</p>
+<p>In order to use Coraza, the process is essentially the same as described in the above sections, with a few exceptions. First, in the <code>n42-gateway</code> ConfigMap, add the following two additional keys:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="w">  </span><span class="nt">modsecurity-use-coraza</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">modsecurity-args</span><span class="p">:</span><span class="w"> </span><span class="s2">&#34;app=hdr(host) id=unique-id src-ip=src src-port=src_port dst-ip=dst dst-port=dst_port method=method path=path query=query version=req.ver headers=req.hdrs body=req.body&#34;</span><span class="w">
 </span></span></span></code></pre></div><p>You may require different <code>modsecurity-args</code> depending on your Coraza config and your version of coraza-spoa. Check the <a href="https://github.com/corazawaf/coraza-spoa"target="_blank" rel="noopener">coraza-spoa README</a> for full details.</p>
-<p>Second, you&rsquo;ll need to change the spoa-modsecurity container image to a coraza-spoa image and create a configmap to hold the Coraza config.yaml. A complete example with all the changes can be found <a href="/resources/coraza-deployment.yaml">here</a>.</p>
+<p>Second, you&rsquo;ll need to change the spoa-modsecurity container image to a coraza-spoa image and create a configmap to hold the Coraza config.yaml. See a <a href="/resources/coraza-deployment.yaml">complete example with all the changes</a>.</p>
 <div class="td-alert td-alert--md alert alert-warning" role="alert"><div class="td-alert-heading alert-heading" role="heading">Warning</div>
   <div class="td-alert-body">
     <p>The coraza-spoa image that we provide in the above example is based on <a href="https://github.com/corazawaf/coraza-spoa/pull/36"target="_blank" rel="noopener">an experimental branch of coraza-spoa</a>. For production environments, it would be best to wait until the experimental changes are merged and <a href="https://github.com/corazawaf/coraza-spoa/issues/37"target="_blank" rel="noopener">an official image is released</a>.</p>
@@ -407,7 +406,7 @@ modsecurity-spoa-6596c6b444-mkndw   2/2     Running   0          14m
 </ul>
 
 	<div class="td-page-meta__lastmod">
-  Last modified June 14, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/3703cc363e7d4e0255b23889ee87a71bafee8ee2">n42: n42 gateway name migration in documentation (3703cc36)</a>
+  Last modified September 12, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/279b2a18e2edb36f8ecf3062ffe697699fcb52d0">n42: update suggested namespace installation (279b2a18)</a>
 </div>
 
 </div>

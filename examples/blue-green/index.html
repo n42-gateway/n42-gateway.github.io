@@ -46,12 +46,12 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="examples">
-		<meta property="article:modified_time" content="2026-06-14T09:20:40-03:00">
+		<meta property="article:modified_time" content="2026-08-22T10:57:47-03:00">
 
 	<meta itemprop="name" content="Blue/green">
 	<meta itemprop="description" content="Demonstrate how to configure blue/green deployment, with and without header or cookie selection.">
-	<meta itemprop="dateModified" content="2026-06-14T09:20:40-03:00">
-	<meta itemprop="wordCount" content="778">
+	<meta itemprop="dateModified" content="2026-08-22T10:57:47-03:00">
+	<meta itemprop="wordCount" content="771">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Blue/green">
 	<meta name="twitter:description" content="Demonstrate how to configure blue/green deployment, with and without header or cookie selection.">
@@ -102,15 +102,15 @@
         <div class="td-version-menu dropdown">
   <a class="nav-link dropdown-toggle td-version-menu__title" href="#" role="button"
     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <span class="td-version-menu__title-text">v0.16 (latest)</span>
+    <span class="td-version-menu__title-text">v0.17 (latest)</span>
   </a>
   <ul class="dropdown-menu">
     <li>
-        <a class="dropdown-item" href="/v0.17/docs">v0.17 (alpha)</a>
+        <a class="dropdown-item" href="/v0.17/docs">v0.17 (latest)</a>
         
       </li>
     <li>
-        <a class="dropdown-item" href="/v0.16/docs">v0.16 (latest)</a>
+        <a class="dropdown-item" href="/v0.16/docs">v0.16</a>
         
       </li>
     <li>
@@ -269,9 +269,7 @@ deployment groups as well as selecting a group based on http header or cookie va
 <h2 id="prerequisites">Prerequisites<a class="td-heading-self-link" href="#prerequisites" aria-label="Heading self-link"></a></h2>
 <p>This document has the following prerequisite:</p>
 <ul>
-<li>A Kubernetes cluster with a running N42 Gateway controller v0.6 or above.
-See the <a href="https://github.com/n42-gateway/n42-gateway/tree/master/examples/setup-cluster.md#five-minutes-deployment"target="_blank" rel="noopener">five minutes deployment</a>
-or the <a href="https://github.com/n42-gateway/n42-gateway/tree/master/examples/deployment"target="_blank" rel="noopener">deployment example</a></li>
+<li>A Kubernetes cluster with a running N42 Gateway controller. See the <a href="/docs/getting-started/#installation">Getting Started guide</a></li>
 </ul>
 <h2 id="deploying-applications">Deploying applications<a class="td-heading-self-link" href="#deploying-applications" aria-label="Heading self-link"></a></h2>
 <p>In order to the configuration have effect, at least two deployments, or daemon sets, or replication
@@ -316,10 +314,10 @@ apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   annotations:
-    haproxy-ingress.github.io/balance-algorithm: roundrobin
-    haproxy-ingress.github.io/blue-green-deploy: group=blue=1,group=green=1
-    haproxy-ingress.github.io/blue-green-mode: pod
-    haproxy-ingress.github.io/ssl-redirect: &#34;false&#34;
+    n42-gateway.github.io/balance-algorithm: roundrobin
+    n42-gateway.github.io/blue-green-deploy: group=blue=1,group=green=1
+    n42-gateway.github.io/blue-green-mode: pod
+    n42-gateway.github.io/ssl-redirect: &#34;false&#34;
   name: bluegreen
 spec:
   rules:
@@ -372,7 +370,7 @@ Running 100 requests...
 instead of single pods.</p>
 <p><strong>Note:</strong> BG mode was added on v0.7. On v0.6, the only supported mode is <code>pod</code>.</p>
 <pre tabindex="0"><code>$ kubectl annotate --overwrite ingress bluegreen \
-  haproxy-ingress.github.io/blue-green-mode=deploy
+  n42-gateway.github.io/blue-green-mode=deploy
 </code></pre><ul>
 <li>BG Mode: deploy</li>
 <li>BG Balance: blue=1, green=1</li>
@@ -385,7 +383,7 @@ Running 100 requests...
 </code></pre><hr>
 <p>Changing now the balance to 1/3 blue and 2/3 green:</p>
 <pre tabindex="0"><code>$ kubectl annotate --overwrite ingress bluegreen \
-  haproxy-ingress.github.io/blue-green-deploy=group=blue=1,group=green=2
+  n42-gateway.github.io/blue-green-deploy=group=blue=1,group=green=2
 </code></pre><ul>
 <li>BG Mode: deploy</li>
 <li>BG Balance: blue=1, green=2</li>
@@ -414,7 +412,7 @@ Running 100 requests...
 instructions to deploy the sample application.</p>
 <p>After that, add the following annotation:</p>
 <pre tabindex="0"><code>$ kubectl annotate --overwrite ingress bluegreen \
-  haproxy-ingress.github.io/blue-green-header=x-server:group
+  n42-gateway.github.io/blue-green-header=x-server:group
 </code></pre><p>Create (or update) the <code>hareq</code> alias. Change <code>IP</code> to your N42 Gateway controller
 IP address:</p>
 <pre tabindex="0"><code>$ IP=192.168.100.99
@@ -435,7 +433,7 @@ Running 100 requests...
  100 green
 </code></pre><p>Choose an invalid group, the configured blue/green balance will be used:</p>
 <pre tabindex="0"><code>$ kubectl annotate --overwrite ingress bluegreen \
-  haproxy-ingress.github.io/blue-green-deploy=group=blue=1,group=green=3
+  n42-gateway.github.io/blue-green-deploy=group=blue=1,group=green=3
 $ GROUP=invalid
 $ hareq
 Running 100 requests...
@@ -443,7 +441,7 @@ Running 100 requests...
   75 green
 </code></pre>
 	<div class="td-page-meta__lastmod">
-  Last modified June 14, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/3703cc363e7d4e0255b23889ee87a71bafee8ee2">n42: n42 gateway name migration in documentation (3703cc36)</a>
+  Last modified August 22, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/a5d6ce807d545aafb6bfc48af9d23530567e0026">n42: update resource name in docs (a5d6ce80)</a>
 </div>
 
 </div>

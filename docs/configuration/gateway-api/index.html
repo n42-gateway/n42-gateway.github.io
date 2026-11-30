@@ -46,12 +46,12 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
-		<meta property="article:modified_time" content="2026-06-14T09:20:40-03:00">
+		<meta property="article:modified_time" content="2026-09-12T09:46:35-03:00">
 
 	<meta itemprop="name" content="Gateway API">
 	<meta itemprop="description" content="Configure HAProxy using Gateway API resources.">
-	<meta itemprop="dateModified" content="2026-06-14T09:20:40-03:00">
-	<meta itemprop="wordCount" content="863">
+	<meta itemprop="dateModified" content="2026-09-12T09:46:35-03:00">
+	<meta itemprop="wordCount" content="697">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Gateway API">
 	<meta name="twitter:description" content="Configure HAProxy using Gateway API resources.">
@@ -102,15 +102,15 @@
         <div class="td-version-menu dropdown">
   <a class="nav-link dropdown-toggle td-version-menu__title" href="#" role="button"
     data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-    <span class="td-version-menu__title-text">v0.16 (latest)</span>
+    <span class="td-version-menu__title-text">v0.17 (latest)</span>
   </a>
   <ul class="dropdown-menu">
     <li>
-        <a class="dropdown-item" href="/v0.17/docs">v0.17 (alpha)</a>
+        <a class="dropdown-item" href="/v0.17/docs">v0.17 (latest)</a>
         
       </li>
     <li>
-        <a class="dropdown-item" href="/v0.16/docs">v0.16 (latest)</a>
+        <a class="dropdown-item" href="/v0.16/docs">v0.16</a>
         
       </li>
     <li>
@@ -207,6 +207,10 @@
     <a href="/docs/overview/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsoverview"><span class="">Overview</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsgetting-started-li">
     <a href="/docs/getting-started/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsgetting-started"><span class="">Getting Started</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsmigration-guide-li">
+    <a href="/docs/migration-guide/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsmigration-guide"><span class="">Migration Guide</span></a>
+  </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section without-child" id="m-docsrelease-schedule-li">
+    <a href="/docs/release-schedule/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsrelease-schedule"><span class="">Release Schedule</span></a>
   </li><li class="td-sidebar-nav__section-title td-sidebar-nav__section with-child active-path" id="m-docsconfiguration-li">
     <a href="/docs/configuration/" class="align-left ps-0 td-sidebar-link td-sidebar-link__section" id="m-docsconfiguration"><span class="">Configuration</span></a>
     <ul class="ul-2 foldable">
@@ -247,19 +251,23 @@
     </div>
     <nav id="TableOfContents">
   <ul>
-    <li><a href="#installation">Installation</a></li>
-    <li><a href="#conformance">Conformance</a>
+    <li><a href="#installation">Installation</a>
       <ul>
-        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#command-line-tool">Command-line tool</a></li>
       </ul>
     </li>
-    <li><a href="#ingress">Ingress</a></li>
+    <li><a href="#conformance">Conformance</a>
+      <ul>
+        <li><a href="#ingress-api-support">Ingress API support</a></li>
+      </ul>
+    </li>
     <li><a href="#getting-started">Getting started</a>
       <ul>
         <li><a href="#deploy-http-workload">Deploy HTTP workload</a></li>
         <li><a href="#deploy-tcp-workload">Deploy TCP workload</a></li>
       </ul>
     </li>
+    <li><a href="#whats-next">What&rsquo;s next</a></li>
   </ul>
 </nav>
   </div>
@@ -285,72 +293,93 @@
 	<header class="article-meta">
 		
 </header>
-	<p><a href="https://gateway-api.sigs.k8s.io/"target="_blank" rel="noopener">Gateway API</a> is a collection of Kubernetes resources that can be installed as <a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"target="_blank" rel="noopener">Custom Resource Definitions</a>. Just like Ingress resources, Gateway API resources are used to configure incoming HTTP/s and TCP requests to the in cluster applications. N42 Gateway v0.16 partially supports the Gateway API spec, <code>v1alpha2</code>, <code>v1beta1</code> and <code>v1</code> versions.</p>
+	<p><a href="https://gateway-api.sigs.k8s.io/"target="_blank" rel="noopener">Gateway API</a> is a collection of Kubernetes resources that can be installed as <a href="https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/"target="_blank" rel="noopener">Custom Resource Definitions</a>. Just like Ingress resources, Gateway API resources are used to configure incoming HTTP/s, TLS and TCP requests to the in cluster applications.</p>
 <h2 id="installation">Installation<a class="td-heading-self-link" href="#installation" aria-label="Heading self-link"></a></h2>
 <p>The following steps configure the Kubernetes cluster and N42 Gateway to read and parse Gateway API resources:</p>
 <ul>
-<li>Manually install the Gateway API CRDs from the experimental channel - N42 Gateway supports TCPRoute which is not included in the standard channel. See the Gateway API <a href="https://gateway-api.sigs.k8s.io/guides/#installing-gateway-api"target="_blank" rel="noopener">documentation</a>
-<ul>
-<li>&hellip; or simply <code>kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.0.0/experimental-install.yaml</code></li>
-<li><code>v1.0.0</code> is just a reference for a fresh new deployment, Gateway API <code>v0.4.0</code> or any newer versions are supported.</li>
-</ul>
+<li>Manually install the Gateway API CRDs, see instructions in the Gateway API <a href="https://gateway-api.sigs.k8s.io/guides/getting-started/#installing-gateway-api"target="_blank" rel="noopener">documentation</a>
+<blockquote>
+<p>Use the experimental channel if need the TCPRoute API, all the other APIs are on the standard channel</p>
+</blockquote>
 </li>
-<li>Start (or restart) the controller</li>
+<li><a href="/docs/getting-started/">Install</a> or restart the controller</li>
 </ul>
 <p>See below the <a href="#getting-started">getting started steps</a>.</p>
+<h3 id="command-line-tool">Command-line tool<a class="td-heading-self-link" href="#command-line-tool" aria-label="Heading self-link"></a></h3>
+<p>Gateway API has also a command-line tool, see how it works and installation instructions: <a href="https://github.com/kubernetes-sigs/gwctl"target="_blank" rel="noopener">https://github.com/kubernetes-sigs/gwctl</a></p>
 <h2 id="conformance">Conformance<a class="td-heading-self-link" href="#conformance" aria-label="Heading self-link"></a></h2>
-<p>Gateway API <code>v1alpha2</code>, <code>v1beta1</code> and <code>v1</code> specs are partially implemented in v0.16 release. The following list describes what is (or is not) supported:</p>
+<p>N42 Gateway is a Gateway API conformant implementation. The following APIs have all their core features implemented:</p>
 <ul>
-<li>Target Services can be annotated with <a href="/docs/configuration/keys/#scope">Backend or Path scoped</a> configuration keys, this will continue to be supported.</li>
-<li>Gateway API resources doesn&rsquo;t support annotations, this is planned to continue to be unsupported. Extensions to the Gateway API spec will be added in the extension points of the API.</li>
-<li>Only the <code>GatewayClass</code>, <code>Gateway</code>, <code>TCPRoute</code> and <code>HTTPRoute</code> resource definitions are implemented.</li>
-<li>The controller doesn&rsquo;t implement partial parsing yet for Gateway API resources, changes should be a bit slow on clusters with thousands of Ingress, Gateway API resources or Services.</li>
-<li>Gateway&rsquo;s Listener Port and Protocol are implemented for TCPRoute, but they are not implemented for HTTPRoute - for HTTP workloads, Port uses the global <a href="/docs/configuration/keys/#bind-port">bind-port</a> configuration and Protocol is based on the presence or absence of the TLS attribute.</li>
-<li>Gateway&rsquo;s Addresses is not implemented - binding addresses use the global <a href="/docs/configuration/keys/#bind-ip-addr">bind-ip-addr</a> configuration.</li>
-<li>Gateway&rsquo;s Hostname only supports empty/absence of Hostname or a single <code>*</code>, any other string will override the HTTPRoute Hostnames configuration without any merging.</li>
-<li>HTTPRoute&rsquo;s Rules and BackendRefs don&rsquo;t support Filters.</li>
-<li>Resources status are not updated.</li>
+<li>Gateway</li>
+<li>HTTPRoute</li>
+<li>TLSRoute</li>
+<li>TCPRoute</li>
+<li>ReferenceGrant</li>
 </ul>
-<h3 id="roadmap">Roadmap<a class="td-heading-self-link" href="#roadmap" aria-label="Heading self-link"></a></h3>
+<p>The following APIs are currently unsupported:</p>
 <ul>
-<li>Version <code>v1alpha1</code> support was dropped on v0.15.</li>
-<li>Versions <code>v1beta1</code> and <code>v1</code> support was added on v0.15.</li>
-<li><code>v1alpha2</code>, <code>v1beta1</code> and <code>v1</code> versions will continue to be supported on future N42 Gateway releases.</li>
-<li>Spec conformance will be gradually incremented on newer N42 Gateway versions.</li>
+<li>GRPCRoute</li>
+<li>UDPRoute (*)</li>
+<li>BackendTLSPolicy</li>
 </ul>
-<h2 id="ingress">Ingress<a class="td-heading-self-link" href="#ingress" aria-label="Heading self-link"></a></h2>
-<p>A single N42 Gateway deployment can manage Ingress, and also <code>v1alpha2</code>, <code>v1beta1</code> and <code>v1</code> Gateway API resources in the same Kubernetes cluster. If the same hostname and path with the same path type is declared in the Gateway API and Ingress, the Gateway API wins and a warning is logged. Ingress resources will continue to be supported in future controller versions, without side effects, and without the need to install the Gateway API CRDs.</p>
+<blockquote>
+<p>(*) HAProxy does not support UDP routing, so the UDPRoute API will continue to be unsupported on future releases.</p>
+</blockquote>
+<p>Gateway API resources don&rsquo;t support annotations, this should continue to be unsupported. Extensions to the Gateway API spec will be added in the extension points of the API. However, target Services can be annotated with <a href="/docs/configuration/keys/#scope">Backend or Path scoped</a> configuration keys, this will continue to be supported.</p>
+<h3 id="ingress-api-support">Ingress API support<a class="td-heading-self-link" href="#ingress-api-support" aria-label="Heading self-link"></a></h3>
+<p>A single N42 Gateway deployment can manage Ingress, and all versions of the supported Gateway API resources in the same Kubernetes cluster. If the same hostname and path with the same path type is declared in the Gateway API and Ingress, the Gateway API wins and a warning is logged. Ingress resources will continue to be supported in future controller versions, without side effects, and without the need to install the Gateway API CRDs.</p>
 <h2 id="getting-started">Getting started<a class="td-heading-self-link" href="#getting-started" aria-label="Heading self-link"></a></h2>
-<p>Add the following steps to the <a href="/docs/getting-started/">Getting Started guide</a> in order to expose the echoserver service along with the Gateway API:</p>
-<p><a href="https://gateway-api.sigs.k8s.io/v1alpha2/guides/getting-started/#installing-gateway-api-crds-manually"target="_blank" rel="noopener">Manually install</a> the Gateway API CRDs:</p>
-<pre tabindex="0"><code>$ kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.0.0/experimental-install.yaml
-</code></pre><p>Restart N42 Gateway so it can find the just installed APIs:</p>
-<pre tabindex="0"><code>$ kubectl --namespace ingress-controller delete pod -lapp.kubernetes.io/name=haproxy-ingress
-</code></pre><p>A GatewayClass enables Gateways to be read and parsed by N42 Gateway. Create a GatewayClass with the following content:</p>
+<p>Follow the steps below to expose the echoserver service from the <a href="/docs/getting-started/">Getting Started guide</a> using the Gateway API.</p>
+<ul>
+<li>
+<p><a href="https://gateway-api.sigs.k8s.io/guides/getting-started/#installing-gateway-api"target="_blank" rel="noopener">Manually install</a> the Gateway API CRDs</p>
+</li>
+<li>
+<p><a href="/docs/getting-started/">Install</a> or restart N42 Gateway so it can find the just installed APIs:</p>
+<pre tabindex="0"><code>$ kubectl --namespace n42-gateway-system delete pod -lapp.kubernetes.io/name=n42-gateway
+</code></pre></li>
+<li>
+<p>Create a GatewayClass with the following content:</p>
+<blockquote>
+<p>GatewayClass enables Gateways to be read and parsed by N42 Gateway.</p>
+</blockquote>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">gateway.networking.k8s.io/v1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">GatewayClass</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">haproxy</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">n42</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">controllerName</span><span class="p">:</span><span class="w"> </span><span class="l">haproxy-ingress.github.io/controller</span><span class="w">
-</span></span></span></code></pre></div><h3 id="deploy-http-workload">Deploy HTTP workload<a class="td-heading-self-link" href="#deploy-http-workload" aria-label="Heading self-link"></a></h3>
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">controllerName</span><span class="p">:</span><span class="w"> </span><span class="l">n42-gateway.github.io/controller</span><span class="w">
+</span></span></span></code></pre></div></li>
+</ul>
+<h3 id="deploy-http-workload">Deploy HTTP workload<a class="td-heading-self-link" href="#deploy-http-workload" aria-label="Heading self-link"></a></h3>
+<ul>
+<li>
 <p>Add the following deployment and service if echoserver isn&rsquo;t running yet:</p>
 <pre tabindex="0"><code>$ kubectl --namespace default create deployment echoserver --image k8s.gcr.io/echoserver:1.3
 $ kubectl --namespace default expose deployment echoserver --port=8080
-</code></pre><p>Gateways create listeners and allow to configure hostnames for HTTP workloads. Create a Gateway with the following content:</p>
-<p>Note: port and protocol attributes <a href="#conformance">have some limitations</a>.</p>
+</code></pre></li>
+<li>
+<p>Create a Gateway with the following content:</p>
+<blockquote>
+<p>Gateways create listeners and allow to configure hostnames for HTTP workloads.</p>
+</blockquote>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">gateway.networking.k8s.io/v1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Gateway</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">echoserver</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">default</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">gatewayClassName</span><span class="p">:</span><span class="w"> </span><span class="l">haproxy</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">gatewayClassName</span><span class="p">:</span><span class="w"> </span><span class="l">n42</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">listeners</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">echoserver-gw</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">80</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l">HTTP</span><span class="w">
-</span></span></span></code></pre></div><p>HTTPRoutes configure the hostnames and target services. Create a HTTPRoute with the following content, changing <code>echoserver-from-gateway.local</code> to a hostname that resolves to a N42 Gateway node:</p>
+</span></span></span></code></pre></div></li>
+<li>
+<p>Create a HTTPRoute with the following content, changing <code>echoserver-from-gateway.local</code> to a hostname that resolves to a N42 Gateway node:</p>
+<blockquote>
+<p>HTTPRoutes configure the hostnames and target services.</p>
+</blockquote>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">gateway.networking.k8s.io/v1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">HTTPRoute</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
@@ -365,14 +394,22 @@ $ kubectl --namespace default expose deployment echoserver --port=8080
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">backendRefs</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">echoserver</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">8080</span><span class="w">
-</span></span></span></code></pre></div><p>Send a request to our just configured route:</p>
+</span></span></span></code></pre></div></li>
+<li>
+<p>Send a request to our just configured route:</p>
 <pre tabindex="0"><code>$ curl http://echoserver-from-gateway.local
 $ wget -qO- http://echoserver-from-gateway.local
-</code></pre><h3 id="deploy-tcp-workload">Deploy TCP workload<a class="td-heading-self-link" href="#deploy-tcp-workload" aria-label="Heading self-link"></a></h3>
+</code></pre></li>
+</ul>
+<h3 id="deploy-tcp-workload">Deploy TCP workload<a class="td-heading-self-link" href="#deploy-tcp-workload" aria-label="Heading self-link"></a></h3>
+<ul>
+<li>
 <p>Add the following deployment and service:</p>
 <pre tabindex="0"><code>$ kubectl --namespace default create deployment redis --image docker.io/redis
 $ kubectl --namespace default expose deployment redis --port=6379
-</code></pre><p>A new port need to be added if N42 Gateway is not configured in the host network. If so, add the following snippet in <code>values.yaml</code> and apply it using Helm:</p>
+</code></pre></li>
+<li>
+<p>A new port need to be added if N42 Gateway is not configured in the host network. If so, add the following snippet in <code>values.yaml</code> and apply it using Helm:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">controller</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="l">...</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">service</span><span class="p">:</span><span class="w">
@@ -380,19 +417,29 @@ $ kubectl --namespace default expose deployment redis --port=6379
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">extraPorts</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">6379</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">targetPort</span><span class="p">:</span><span class="w"> </span><span class="m">6379</span><span class="w">
-</span></span></span></code></pre></div><p>Gateways create listeners and allow to configure the listening port for TCP workloads. Create a Gateway with the following content:</p>
+</span></span></span></code></pre></div></li>
+<li>
+<p>Create a Gateway with the following content:</p>
+<blockquote>
+<p>Gateways create listeners and allow to configure the listening port for TCP workloads.</p>
+</blockquote>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">gateway.networking.k8s.io/v1</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">Gateway</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">redis</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">namespace</span><span class="p">:</span><span class="w"> </span><span class="l">default</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">spec</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">gatewayClassName</span><span class="p">:</span><span class="w"> </span><span class="l">haproxy</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">gatewayClassName</span><span class="p">:</span><span class="w"> </span><span class="l">n42</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">listeners</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">redis-gw</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">6379</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">protocol</span><span class="p">:</span><span class="w"> </span><span class="l">TCP</span><span class="w">
-</span></span></span></code></pre></div><p>TCPRoutes configure the target services. Create a TCPRoute with the following content:</p>
+</span></span></span></code></pre></div></li>
+<li>
+<p>Create a TCPRoute with the following content:</p>
+<blockquote>
+<p>TCPRoutes configure the target services.</p>
+</blockquote>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">apiVersion</span><span class="p">:</span><span class="w"> </span><span class="l">gateway.networking.k8s.io/v1alpha2</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">kind</span><span class="p">:</span><span class="w"> </span><span class="l">TCPRoute</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="nt">metadata</span><span class="p">:</span><span class="w">
@@ -405,17 +452,25 @@ $ kubectl --namespace default expose deployment redis --port=6379
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">backendRefs</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l">redis</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">port</span><span class="p">:</span><span class="w"> </span><span class="m">6379</span><span class="w">
-</span></span></span></code></pre></div><p>Send a ping to the Redis server using <code>curl</code>. Change <code>192.168.106.2</code> below to the IP address of N42 Gateway:</p>
+</span></span></span></code></pre></div></li>
+<li>
+<p>Send a ping to the Redis server using <code>curl</code>. Change <code>192.168.106.2</code> below to the IP address of N42 Gateway:</p>
+<blockquote>
+<p>Type <code>ping</code> and see a <code>+PONG</code> response. Press <code>^C</code> to close the connection.</p>
+</blockquote>
 <pre tabindex="0"><code>$ curl -v telnet://192.168.106.2:6379
 *   Trying 192.168.106.2:6379...
 * Connected to 192.168.106.2 (192.168.106.2) port 6379
 ping
 +PONG
 ^C
-</code></pre><p>Type <code>ping</code> and see a <code>+PONG</code> response. Press <code>^C</code> to close the connection.</p>
+</code></pre></li>
+</ul>
+<h2 id="whats-next">What&rsquo;s next<a class="td-heading-self-link" href="#whats-next" aria-label="Heading self-link"></a></h2>
+<p>See also the <a href="https://gateway-api.sigs.k8s.io/"target="_blank" rel="noopener">Gateway API documentation</a></p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified June 14, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/3703cc363e7d4e0255b23889ee87a71bafee8ee2">n42: n42 gateway name migration in documentation (3703cc36)</a>
+  Last modified September 12, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/279b2a18e2edb36f8ecf3062ffe697699fcb52d0">n42: update suggested namespace installation (279b2a18)</a>
 </div>
 
 </div>
