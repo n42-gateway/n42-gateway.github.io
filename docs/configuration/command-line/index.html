@@ -46,17 +46,17 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
-		<meta property="article:modified_time" content="2026-10-29T22:01:14+01:00">
+		<meta property="article:modified_time" content="2026-12-25T23:57:11-03:00">
 
 	<meta itemprop="name" content="Command-line options">
 	<meta itemprop="description" content="Static command-line configuration options.">
-	<meta itemprop="dateModified" content="2026-10-29T22:01:14+01:00">
-	<meta itemprop="wordCount" content="5400">
+	<meta itemprop="dateModified" content="2026-12-25T23:57:11-03:00">
+	<meta itemprop="wordCount" content="5517">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Command-line options">
 	<meta name="twitter:description" content="Static command-line configuration options.">
-<link rel="preload" href="/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" as="style" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
-<link href="/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" rel="stylesheet" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
+<link rel="preload" href="/scss/main.min.da5219aa27792e4ff4c7f22fcc58dd41bbce32d76bc7edf3d6c16af9bcd7742a.css" as="style" integrity="sha256-2lIZqid5Lk/0x/IvzFjdQbvOMtdrx&#43;3z1sFq&#43;bzXdCo=" crossorigin="anonymous">
+<link href="/scss/main.min.da5219aa27792e4ff4c7f22fcc58dd41bbce32d76bc7edf3d6c16af9bcd7742a.css" rel="stylesheet" integrity="sha256-2lIZqid5Lk/0x/IvzFjdQbvOMtdrx&#43;3z1sFq&#43;bzXdCo=" crossorigin="anonymous">
 <script
   src="https://code.jquery.com/jquery-3.7.1.min.js"
   integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
@@ -610,7 +610,7 @@
 			<tr>
 					<td><a href="#master-worker"><code>--master-worker</code></a></td>
 					<td>[true|false]</td>
-					<td>false</td>
+					<td><code>true</code></td>
 					<td>v0.14</td>
 			</tr>
 			<tr>
@@ -663,7 +663,7 @@
 			</tr>
 			<tr>
 					<td><a href="#reload-on-configmap-change"><code>--reload-on-configmap-change</code></a></td>
-					<td>namespace/name[,&hellip;]</td>
+					<td>namespace/name[=/mount/dir][,&hellip;]</td>
 					<td></td>
 					<td>v0.17</td>
 			</tr>
@@ -712,7 +712,7 @@
 			<tr>
 					<td><a href="#sync-period"><code>--sync-period</code></a></td>
 					<td>time</td>
-					<td><code>10m</code></td>
+					<td><code>10h</code></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -1214,11 +1214,18 @@ one will delay up to the configured duration to be reflected by HAProxy.</p>
 <li><code>--reload-on-configmap-change</code></li>
 </ul>
 <p>Since v0.17</p>
-<p>Comma-separated list of ConfigMaps in <code>namespace/name</code> format that trigger a full HAProxy reload
+<p>Comma-separated list of ConfigMaps in <code>namespace/name[=/mount/dir]</code> format that trigger a full HAProxy reload
 when their content changes. The ConfigMaps must be mounted as volumes in the controller pod so that
 Kubernetes propagates file updates to the container automatically.</p>
 <p>Use this flag when auxiliary configuration (e.g. a sidecar&rsquo;s config file) is delivered via a
 mounted ConfigMap volume and HAProxy must reload to pick up the new content.</p>
+<p>Kubernetes updates the files of a mounted ConfigMap some time after the ConfigMap is changed, which can
+take more than a minute depending on the kubelet configuration. HAProxy reads the old content again if it
+is reloaded before that. Since v0.17.1 the directory where the ConfigMap is mounted in the controller container
+can be added to its name, e.g. <code>--reload-on-configmap-change=ingress/lists=/etc/haproxy/lists</code>. N42 Gateway
+then reloads HAProxy only after all the keys of the ConfigMap are files in that directory with the same
+content, or after 5 minutes if this does not happen. The directory should be the mount path of the whole
+ConfigMap volume. A ConfigMap without the directory reloads HAProxy as soon as the ConfigMap is changed.</p>
 <hr>
 <h3 id="reload-strategy">reload-strategy<a class="td-heading-self-link" href="#reload-strategy" aria-label="Heading self-link"></a></h3>
 <ul>
@@ -1299,7 +1306,7 @@ option, because the default value builds the server name using a numeric sequenc
 <p>Options:</p>
 <ul>
 <li><code>--health-check-path</code>: Defines the URL to be used as a health check for N42 Gateway. Defaults to <code>/healthz</code>.</li>
-<li><code>--health-addr</code>: Defines the address N42 Gateway should listen to. Defaults to <code>:10254</code>.</li>
+<li><code>--healthz-addr</code>: Defines the address N42 Gateway should listen to. Defaults to <code>:10254</code>.</li>
 <li><code>--healthz-port</code>: (deprecated since v0.15) Defines the port number N42 Gateway should listen to. Use <code>--healthz-addr</code> instead. Defaults to <code>10254</code>.</li>
 <li><code>--profiling</code>: Configures if the profiling URI should be enabled. Defaults to <code>true</code>.</li>
 <li><code>--ready-check-path</code>: Defines the URL to be used as a readiness check for N42 Gateway. Defaults to <code>/readyz</code>.</li>
@@ -1312,7 +1319,7 @@ option, because the default value builds the server name using a numeric sequenc
 <li><code>--sync-period</code></li>
 </ul>
 <p>Configures the default resync period of the Kubernetes client&rsquo;s informer factory. Defaults to 10
-minutes.</p>
+hours.</p>
 <hr>
 <h3 id="tcp-services-configmap">tcp-services-configmap<a class="td-heading-self-link" href="#tcp-services-configmap" aria-label="Heading self-link"></a></h3>
 <ul>
@@ -1499,7 +1506,7 @@ configuration <a href="/docs/configuration/gateway-api/">doc</a>.</p>
 single namespace.</p>
 
 	<div class="td-page-meta__lastmod">
-  Last modified October 29, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/ac0900bdfdf5c0f48fce4ce5e502832d52840caf">feat: add --reload-on-configmap-change flag to trigger HAProxy reload (#1564) (ac0900bd)</a>
+  Last modified December 25, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/8b2fea8c8ec62e888275e31f685984f5567d0ad5">docs: fix class names and default values that differ from the code (#1656) (8b2fea8c)</a>
 </div>
 
 </div>
