@@ -48,13 +48,13 @@
 
 	<meta itemprop="name" content="Getting Started">
 	<meta itemprop="description" content="How to install N42 Gateway and expose the first service.">
-	<meta itemprop="dateModified" content="2026-11-30T08:50:53-03:00">
-	<meta itemprop="wordCount" content="954">
+	<meta itemprop="dateModified" content="2026-12-27T09:42:19-03:00">
+	<meta itemprop="wordCount" content="953">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Getting Started">
 	<meta name="twitter:description" content="How to install N42 Gateway and expose the first service.">
-<link rel="preload" href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" as="style" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
-<link href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" rel="stylesheet" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
+<link rel="preload" href="/v0.17/scss/main.min.da5219aa27792e4ff4c7f22fcc58dd41bbce32d76bc7edf3d6c16af9bcd7742a.css" as="style" integrity="sha256-2lIZqid5Lk/0x/IvzFjdQbvOMtdrx&#43;3z1sFq&#43;bzXdCo=" crossorigin="anonymous">
+<link href="/v0.17/scss/main.min.da5219aa27792e4ff4c7f22fcc58dd41bbce32d76bc7edf3d6c16af9bcd7742a.css" rel="stylesheet" integrity="sha256-2lIZqid5Lk/0x/IvzFjdQbvOMtdrx&#43;3z1sFq&#43;bzXdCo=" crossorigin="anonymous">
 <script
   src="https://code.jquery.com/jquery-3.7.1.min.js"
   integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
@@ -339,7 +339,7 @@
 <pre tabindex="0"><code>$ helm upgrade n42 n42/n42-gateway\
   --install\
   --create-namespace --namespace n42-gateway-system\
-  --version 0.17.0 --devel\
+  --version 0.17.1\
   -f n42-gateway-values.yaml
 </code></pre><blockquote>
 <p>Note that the command <code>upgrade</code> above, along with the <code>--install</code> command-line option, starts a new N42 Gateway deployment if it is missing, or starts a rolling update if N42 Gateway is already installed. <code>template</code> can be used instead to generate the manifests without installing them - add either a redirect <code>... &gt;n42-gateway-install.yaml</code> to save the output, or <code>--output-dir output/</code> command line option to save one file per manifest.</p>
@@ -384,7 +384,7 @@ echoserver-5b6fb6dd96-68jwp   1/1     Running   0          27s
 <p>Obs.: <a href="https://nip.io"target="_blank" rel="noopener"><code>nip.io</code></a> is a convenient service which converts a valid domain name to an IP, either public or local.</p>
 </blockquote>
 <pre tabindex="0"><code>$ kubectl --namespace default create ingress echoserver \
-  --class=haproxy \
+  --class=n42 \
   --rule=&#34;echoserver.local/*=echoserver:8080,tls&#34;
 </code></pre></li>
 <li>
@@ -419,7 +419,7 @@ $ wget -qO- --no-check-certificate https://echoserver.local
     
     </div>
 <div class="td-page-meta__lastmod">
-  Last modified November 30, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/e8e93cd64ed0c0fe9c9057aedfa2b438281906c4">update to v0.17.0 (e8e93cd6)</a>
+  Last modified December 27, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/fe8450efc834d883ddfd9ba41d84a7e1ebc18166">update to v0.17.1 (fe8450ef)</a>
 </div>
 </div>
 

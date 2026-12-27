@@ -48,13 +48,13 @@
 
 	<meta itemprop="name" content="Migration Guide">
 	<meta itemprop="description" content="Guide for migrating existing HAProxy Ingress deployments to N42 Gateway.">
-	<meta itemprop="dateModified" content="2026-08-22T11:28:44-03:00">
+	<meta itemprop="dateModified" content="2026-12-25T23:57:11-03:00">
 	<meta itemprop="wordCount" content="2251">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Migration Guide">
 	<meta name="twitter:description" content="Guide for migrating existing HAProxy Ingress deployments to N42 Gateway.">
-<link rel="preload" href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" as="style" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
-<link href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" rel="stylesheet" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
+<link rel="preload" href="/v0.17/scss/main.min.da5219aa27792e4ff4c7f22fcc58dd41bbce32d76bc7edf3d6c16af9bcd7742a.css" as="style" integrity="sha256-2lIZqid5Lk/0x/IvzFjdQbvOMtdrx&#43;3z1sFq&#43;bzXdCo=" crossorigin="anonymous">
+<link href="/v0.17/scss/main.min.da5219aa27792e4ff4c7f22fcc58dd41bbce32d76bc7edf3d6c16af9bcd7742a.css" rel="stylesheet" integrity="sha256-2lIZqid5Lk/0x/IvzFjdQbvOMtdrx&#43;3z1sFq&#43;bzXdCo=" crossorigin="anonymous">
 <script
   src="https://code.jquery.com/jquery-3.7.1.min.js"
   integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
@@ -423,8 +423,8 @@
 </span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">ingress-controller</span><span class="p">:</span><span class="w"> </span><span class="l">n42-gateway</span><span class="w">
 </span></span></span></code></pre></div><p>Change also the ingressClass field in the <code>n42-gateway-values.yaml</code> file if added in the HAProxy Ingress&rsquo; one, or otherwise it will conflict with the current deployment:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">controller</span><span class="p">:</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="c"># this attribute defaults to &#34;n42-gateway&#34;, so only needed if already declared</span><span class="w">
-</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">ingressClass</span><span class="p">:</span><span class="w"> </span><span class="l">n42-gateway</span><span class="w"> </span><span class="c"># ingressClass should match controller.extraArgs.configuration-class from the n42-gateway-overrides-values.yaml file in the strategy 1</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="c"># this attribute defaults to &#34;n42&#34;, so only needed if already declared</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">ingressClass</span><span class="p">:</span><span class="w"> </span><span class="l">n42</span><span class="w"> </span><span class="c"># ingressClass should match controller.extraArgs.configuration-class from the n42-gateway-overrides-values.yaml file in the strategy 1</span><span class="w">
 </span></span></span></code></pre></div><p>N42 Gateway uses <code>n42gateway</code> as the metrics name prefix. Configure the <code>n42-gateway-values.yaml</code> file if you want to preserve backward compatible metrics name:</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">controller</span><span class="p">:</span><span class="w">
 </span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">extraArgs</span><span class="p">:</span><span class="w">
@@ -458,8 +458,8 @@
 <blockquote>
 <p>The class name should match the deployed N42 Ingress or Gateway class resource, and also the <code>--configuration-class</code> command-line option from the HAProxy Ingress deployment</p>
 </blockquote>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl patch ingress &lt;ingress-name&gt; -p <span class="s1">&#39;{&#34;spec&#34;:{&#34;ingressClassName&#34;:&#34;n42-gateway&#34;}}&#39;</span> --type merge
-</span></span><span class="line"><span class="cl">kubectl patch gateway &lt;gateway-name&gt; -p <span class="s1">&#39;{&#34;spec&#34;:{&#34;gatewayClassName&#34;:&#34;n42-gateway&#34;}}&#39;</span> --type merge
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">kubectl patch ingress &lt;ingress-name&gt; -p <span class="s1">&#39;{&#34;spec&#34;:{&#34;ingressClassName&#34;:&#34;n42&#34;}}&#39;</span> --type merge
+</span></span><span class="line"><span class="cl">kubectl patch gateway &lt;gateway-name&gt; -p <span class="s1">&#39;{&#34;spec&#34;:{&#34;gatewayClassName&#34;:&#34;n42&#34;}}&#39;</span> --type merge
 </span></span></code></pre></div><p>Check if the new N42 Gateway controller found the resource, and also the former HAProxy Ingress controller didn&rsquo;t remove it from its configuration.</p>
 <blockquote>
 <p><code>--configuration-class</code> in the HAProxy Ingress side ensures that the configuration is still applied, but its IP address is not updated in the resource status</p>
@@ -543,7 +543,7 @@
     
     </div>
 <div class="td-page-meta__lastmod">
-  Last modified August 22, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/30a0587055beb4771a8fcfcafe5baaa68c406e8d">n42: add migration guide (30a05870)</a>
+  Last modified December 25, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/8b2fea8c8ec62e888275e31f685984f5567d0ad5">docs: fix class names and default values that differ from the code (#1656) (8b2fea8c)</a>
 </div>
 </div>
 

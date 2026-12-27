@@ -46,17 +46,17 @@
 	<meta property="og:locale" content="en">
 	<meta property="og:type" content="article">
 		<meta property="article:section" content="docs">
-		<meta property="article:modified_time" content="2026-11-01T12:21:09+00:00">
+		<meta property="article:modified_time" content="2026-12-26T11:14:55-03:00">
 
 	<meta itemprop="name" content="Configuration keys">
 	<meta itemprop="description" content="List of all annotations and global ConfigMap options.">
-	<meta itemprop="dateModified" content="2026-11-01T12:21:09+00:00">
-	<meta itemprop="wordCount" content="21536">
+	<meta itemprop="dateModified" content="2026-12-26T11:14:55-03:00">
+	<meta itemprop="wordCount" content="21544">
 	<meta name="twitter:card" content="summary">
 	<meta name="twitter:title" content="Configuration keys">
 	<meta name="twitter:description" content="List of all annotations and global ConfigMap options.">
-<link rel="preload" href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" as="style" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
-<link href="/v0.17/scss/main.min.2aaf839087aaa5d019e2c98cc7d7bdef1bff0fabbe0948f2baa6fd0414354be7.css" rel="stylesheet" integrity="sha256-Kq&#43;DkIeqpdAZ4smMx9e97xv/D6u&#43;CUjyuqb9BBQ1S&#43;c=" crossorigin="anonymous">
+<link rel="preload" href="/v0.17/scss/main.min.da5219aa27792e4ff4c7f22fcc58dd41bbce32d76bc7edf3d6c16af9bcd7742a.css" as="style" integrity="sha256-2lIZqid5Lk/0x/IvzFjdQbvOMtdrx&#43;3z1sFq&#43;bzXdCo=" crossorigin="anonymous">
+<link href="/v0.17/scss/main.min.da5219aa27792e4ff4c7f22fcc58dd41bbce32d76bc7edf3d6c16af9bcd7742a.css" rel="stylesheet" integrity="sha256-2lIZqid5Lk/0x/IvzFjdQbvOMtdrx&#43;3z1sFq&#43;bzXdCo=" crossorigin="anonymous">
 <script
   src="https://code.jquery.com/jquery-3.7.1.min.js"
   integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
@@ -732,7 +732,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#auth-external"><code>auth-proxy</code></a></td>
 					<td>frontend name and tcp port interval</td>
 					<td>Global</td>
-					<td><code>_front__auth:14415-14499</code></td>
+					<td><code>_front__auth__local:14415-14499</code></td>
 			</tr>
 			<tr>
 					<td><a href="#auth-basic"><code>auth-realm</code></a></td>
@@ -780,7 +780,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#auth-tls"><code>auth-tls-strict</code></a></td>
 					<td>[true|false]</td>
 					<td>Host</td>
-					<td></td>
+					<td><code>true</code></td>
 			</tr>
 			<tr>
 					<td><a href="#auth-tls"><code>auth-tls-verify-client</code></a></td>
@@ -1002,7 +1002,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#cors"><code>cors-allow-credentials</code></a></td>
 					<td>[true|false]</td>
 					<td>Path</td>
-					<td></td>
+					<td><code>false</code></td>
 			</tr>
 			<tr>
 					<td><a href="#cors"><code>cors-allow-headers</code></a></td>
@@ -1194,7 +1194,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#security"><code>groupname</code></a></td>
 					<td>haproxy group name</td>
 					<td>Global</td>
-					<td><code>haproxy</code></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><a href="#headers"><code>headers</code></a></td>
@@ -1464,7 +1464,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#oauth"><code>oauth-headers</code></a></td>
 					<td><code>&lt;header&gt;:&lt;var&gt;,...</code></td>
 					<td>Path</td>
-					<td></td>
+					<td><code>X-Auth-Request-Email</code></td>
 			</tr>
 			<tr>
 					<td><a href="#oauth"><code>oauth-uri-prefix</code></a></td>
@@ -1668,7 +1668,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#affinity"><code>session-cookie-dynamic</code></a></td>
 					<td>[true|false]</td>
 					<td>Backend</td>
-					<td></td>
+					<td><code>true</code></td>
 			</tr>
 			<tr>
 					<td><a href="#affinity"><code>session-cookie-keywords</code></a></td>
@@ -1710,7 +1710,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#dynamic-scaling"><code>slots-min-free</code></a></td>
 					<td>minimum number of free slots</td>
 					<td>Backend</td>
-					<td><code>0</code></td>
+					<td><code>6</code></td>
 			</tr>
 			<tr>
 					<td><a href="#source-address-intf"><code>source-address-intf</code></a></td>
@@ -1758,7 +1758,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#ssl-dh"><code>ssl-dh-default-max-size</code></a></td>
 					<td>number</td>
 					<td>Global</td>
-					<td><code>1024</code></td>
+					<td><code>2048</code></td>
 			</tr>
 			<tr>
 					<td><a href="#ssl-dh"><code>ssl-dh-param</code></a></td>
@@ -2022,7 +2022,7 @@ fast with N42 Gateway.</p>
 					<td><a href="#security"><code>username</code></a></td>
 					<td>haproxy user name</td>
 					<td>Global</td>
-					<td><code>haproxy</code></td>
+					<td></td>
 			</tr>
 			<tr>
 					<td><a href="#var-namespace"><code>var-namespace</code></a></td>
@@ -2641,7 +2641,7 @@ context path, so it needs to be declared in the same Ingress that configures it.
 <li><code>auth-headers-request: &quot;X-*&quot;</code> and <code>auth-headers-succeed: &quot;X-Token,X-User-*&quot;</code>: just like the config above, copy only headers started with <code>X-</code> from the client to the authentication service. If the request succeed, headers started with <code>X-User-</code> and also the header <code>X-Token</code> is copied to the backend server. If the request fail, all the provided headers are copied from the authentication server to the client.</li>
 </ul>
 <p><strong>Dependencies and port range</strong></p>
-<p>N42 Gateway uses <a href="https://github.com/TimWolla/haproxy-auth-request"target="_blank" rel="noopener"><code>auth-request.lua</code></a> script, which in turn uses HAProxy Technologies&rsquo; <a href="https://github.com/haproxytech/haproxy-lua-http/"target="_blank" rel="noopener"><code>haproxy-lua-http</code></a> to perform the authentication request and wait for the response. The request is managed by an internal haproxy frontend/backend pair, which can be fine tuned with <code>auth-proxy</code>. The default value is <code>_front__auth:14415-14499</code>: <code>_front__auth</code> is the name of the frontend helper and <code>14415-14499</code> is an <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.txt"target="_blank" rel="noopener">unassigned TCP port range</a> that <code>haproxy-lua-http</code> uses to connect and send the authentication request. Requests to this proxy can be added to the log, see <a href="#log-format%22"><code>auth-log-format</code></a> configuration key.</p>
+<p>N42 Gateway uses <a href="https://github.com/TimWolla/haproxy-auth-request"target="_blank" rel="noopener"><code>auth-request.lua</code></a> script, which in turn uses HAProxy Technologies&rsquo; <a href="https://github.com/haproxytech/haproxy-lua-http/"target="_blank" rel="noopener"><code>haproxy-lua-http</code></a> to perform the authentication request and wait for the response. The request is managed by an internal haproxy frontend/backend pair, which can be fine tuned with <code>auth-proxy</code>. The default value is <code>_front__auth__local:14415-14499</code>: <code>_front__auth__local</code> is the name of the frontend helper and <code>14415-14499</code> is an <a href="https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.txt"target="_blank" rel="noopener">unassigned TCP port range</a> that <code>haproxy-lua-http</code> uses to connect and send the authentication request. Requests to this proxy can be added to the log, see <a href="#log-format%22"><code>auth-log-format</code></a> configuration key.</p>
 <div class="td-alert td-alert--md alert alert-nb" role="alert">
   <div class="td-alert-body">
     <p>Auth External needs <a href="#external"><code>external-has-lua</code></a> enabled if running on an external haproxy deployment. The external haproxy needs Lua json module installed (Alpine&rsquo;s <code>lua-json4</code> package)</p>
@@ -3454,7 +3454,7 @@ to add more than one line of configuration.</p>
 			<tr>
 					<td><code>cors-allow-credentials</code></td>
 					<td><code>Path</code></td>
-					<td><code>true</code></td>
+					<td><code>false</code></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -3507,9 +3507,9 @@ to add more than one line of configuration.</p>
 <li><code>cors-enable</code>: Enable CORS if defined as <code>true</code>.</li>
 <li><code>cors-allow-origin</code>: Optional, defines a comma-separated list of <code>Origin</code> URLs that may access the resource. The expected syntax is <code>proto://subdomain.tld</code> followed by an optional <code>:portnumber</code>.</li>
 <li><code>cors-allow-origin-regex</code>: Optional, defines a space-separated list of the allowed <code>Origin</code> based on regex matching. Anchors are not included, so a strict match should use <code>^proto://subdomain\.tld$</code> syntax.</li>
-<li><code>cors-allow-methods</code>: Optional, configures <code>Access-Control-Allow-Methods</code> header which defines the allowed methods. Default value is <code>GET, PUT, POST, DELETE, PATCH, OPTIONS</code>.</li>
+<li><code>cors-allow-methods</code>: Optional, configures <code>Access-Control-Allow-Methods</code> header which defines the allowed methods. Default value is <code>GET, PUT, POST, DELETE, PATCH, OPTIONS</code>. Use <code>*</code> to allow all methods.</li>
 <li><code>cors-allow-headers</code>: Optional, configures <code>Access-Control-Allow-Headers</code> header which defines the allowed headers. Default value is <code>DNT,X-CustomHeader,Keep-Alive,User-Agent,X-Requested-With,If-Modified-Since,Cache-Control,Content-Type,Authorization</code>.</li>
-<li><code>cors-allow-credentials</code>: Optional, configures <code>Access-Control-Allow-Credentials</code> header which defines whether or not credentials (cookies, authorization headers or client certificates) should be exposed. Defaults to <code>true</code>.</li>
+<li><code>cors-allow-credentials</code>: Optional, configures <code>Access-Control-Allow-Credentials</code> header which defines whether or not credentials (cookies, authorization headers or client certificates) should be exposed. Defaults to <code>false</code>.</li>
 <li><code>cors-max-age</code>: Optional, configures <code>Access-Control-Max-Age</code> header which defines the time in seconds the result should be cached. Defaults to <code>86400</code> (1 day).</li>
 <li><code>cors-expose-headers</code>: Optional, configures <code>Access-Control-Expose-Headers</code> header which defines what headers are allowed to be passed through to the CORS application. Defaults to not add the header.</li>
 </ul>
@@ -4011,8 +4011,8 @@ package) and will not work if <code>external-has-lua</code> is not enabled.</li>
 <li><code>request-del-headers</code>: Defines a comma-separated list of headers that should be removed from the client request.</li>
 <li><code>request-set-headers</code>: Defines headers that should be set to the backend request. The header value is overwritten in case it already exists in the client request.</li>
 <li><code>response-add-headers</code>: Defines headers that should be added to the client response. The header is always added with the provided value, even if it already exists in the backend response.</li>
-<li><code>response-set-headers</code>: Defines a comma-separated list of headers that should be removed from the backend response.</li>
-<li><code>response-del-headers</code>: Defines headers that should be set to the client response. The header value is overwritten in case it already exists in the backend response.</li>
+<li><code>response-del-headers</code>: Defines a comma-separated list of headers that should be removed from the backend response.</li>
+<li><code>response-set-headers</code>: Defines headers that should be set to the client response. The header value is overwritten in case it already exists in the backend response.</li>
 <li><code>headers</code>: Alias to <code>request-set-headers</code>, its value is ignored if <code>request-set-headers</code> is defined.</li>
 </ul>
 <p>Adding and setting headers should be configured using a multi-line configuration value. The name of the header and its value should be separated with a colon and/or any amount of spaces.</p>
@@ -5801,7 +5801,7 @@ service&rsquo;s ClusterIP is used instead.</p>
 			<tr>
 					<td><code>ssl-dh-default-max-size</code></td>
 					<td><code>Global</code></td>
-					<td><code>1024</code></td>
+					<td><code>2048</code></td>
 					<td></td>
 			</tr>
 			<tr>
@@ -6406,7 +6406,7 @@ If the WAF is in <code>detect</code> mode the requests are passed to ModSecurity
 </ul>
 
 	<div class="td-page-meta__lastmod">
-  Last modified November 1, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/03ccfde566916e506f1c8b5b90cb1d2a8da3335f">fix: panic on redirect-to in default host paths (#1571) (03ccfde5)</a>
+  Last modified December 26, 2026: <a data-proofer-ignore href="https://github.com/n42-gateway/n42-gateway/commit/7193fe4692f1ec5db0ade3ea617a149df3de9352">fix: accept the wildcard in cors-allow-methods (#1663) (7193fe46)</a>
 </div>
 
 </div>
