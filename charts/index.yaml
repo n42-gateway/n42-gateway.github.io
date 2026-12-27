@@ -2943,6 +2943,29 @@ entries:
     version: 0.0.27
   n42-gateway:
   - apiVersion: v2
+    appVersion: v0.17.1
+    created: "2026-12-27T09:42:23.739578-03:00"
+    description: N42 Gateway - Ingress and Gateway API controller built on HAProxy®
+    digest: 2a5663ad7c8a282752a20942c5e8839820c40420aae8d69c75d287743485441c
+    home: https://n42-gateway.github.io
+    icon: https://n42-gateway.github.io/favicons/android-chrome-192x192.png
+    keywords:
+    - n42
+    - ingress
+    - gateway api
+    - haproxy
+    maintainers:
+    - email: jcmoraisjr@gmail.com
+      name: jcmoraisjr
+    name: n42-gateway
+    sources:
+    - https://github.com/n42-gateway/n42-gateway
+    - https://github.com/n42-gateway/charts
+    type: application
+    urls:
+    - https://github.com/n42-gateway/charts/releases/download/0.17.1/n42-gateway-0.17.1.tgz
+    version: 0.17.1
+  - apiVersion: v2
     appVersion: v0.17.0
     created: "2026-11-30T08:50:55.602036-03:00"
     description: N42 Gateway - Ingress and Gateway API controller built on HAProxy®
@@ -3057,4 +3080,4 @@ entries:
     urls:
     - https://github.com/n42-gateway/charts/releases/download/0.17.0-alpha.3/n42-gateway-0.17.0-alpha.3.tgz
     version: 0.17.0-alpha.3
-generated: "2026-12-27T09:35:58.309393-03:00"
+generated: "2026-12-27T09:42:23.737332-03:00"
